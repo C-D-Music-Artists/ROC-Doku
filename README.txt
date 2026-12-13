@@ -1,0 +1,43 @@
+ROC-Doku 0.2.5 – ROC Hearts Edition
+Upload all files and folders from this ZIP to the existing GitHub Pages repository root. Preserve assets paths. Existing local game and statistics keys remain unchanged. Reload after service worker update. Seven levels use target clue counts; actual clue counts can vary to preserve uniqueness. Difficulty is not rated by human solving techniques. Hearts count completed games, including existing statistics. Six themes, adjustable gloss, eight original covers. No embedded audio player. Browser/device testing required before publication.
+
+0.2.6: Seasonal Editions: Dec 1–30 Christmas, Dec 31 New Year, Jan 1 personal design. Local date, manual override per season, animation controls.
+
+0.2.8: American Christmas gifts and lights; welcome screen, timer starts on play; automatic default Gold until 2027-02-01, then Colourful Rock; explicit theme choices preserved where identifiable.
+
+0.2.9: Christmas stage artwork, ten hearts per rank, existing wins migrated from local statistics, three ranks capped at 30 hearts; total wins continue. Timer HH:MM:SS.
+
+0.2.10: Colourful Rock default from 2027-01-01; seasonal and manual overrides unchanged.
+0.2.11: proportional Christmas artwork, compact header and viewport-sized board and controls.
+
+0.2.13: Rock Your Brain slogan, guitar-neck artwork with ten live heart slots across all themes. Existing game and statistics logic unchanged.
+
+0.2.13: Gitarrenkopf rechts, separate kontrastreiche Statusanzeige.
+
+0.2.14: Musikleiste verlinkt bei be a Star direkt auf die Songseite; andere Songs weiterhin auf die Artist-Startseite.
+
+0.2.15: Rock Break bei Pause; Tipp AN/AUS mit Kandidaten im ausgewählten Feld.
+
+0.2.16: Colourful Life and New Year premium layouts, proportional side art, dynamic year label and automatic theme refresh.
+
+0.2.17: Colourful Life artwork uses proportional contain sizing, smaller side-by-side motifs and soft edges.
+
+0.2.18: full-width proportional New Year city background; live local midnight countdown, independent of game pause.
+
+0.2.19: Christmas-width artwork envelope; two Colourful Life motifs; contained city and repositioned countdown.
+
+0.2.20: inset artwork, new skyline, smaller side motifs.
+
+0.2.21: top-aligned proportional 3:2 backgrounds for seasonal and Colourful Life editions; other galleries constrained to same envelope.
+
+0.3.0: Eight song editions with bundled artwork, matching Rock Break and music strip. Seasonal editions retained.
+
+0.3.1: Separate resume and new game controls; difficulty selection does not modify saved game.
+
+0.3.3: Cinematic companion artwork, soft edges and Christmas-sized background envelope. Colourful Life and seasonal editions unchanged.
+
+0.3.3: Smaller intact covers, new cellist artwork, duplicate Colourful Life cover hidden.
+
+0.3.5: Optional local profile creation and switching directly on the bilingual welcome screen. Guest remains default. Upload extracted contents to repository root, not the ZIP. GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
+
+0.3.7: Floating bilingual heart-level tooltip on mouse hover, keyboard focus or touch. No board layout changes. Existing local storage keys retained.
