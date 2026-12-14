@@ -117,7 +117,8 @@ if(/Android/i.test(navigator.userAgent)||/iPad/i.test(navigator.userAgent)||(nav
  document.documentElement.classList.add('roc-tablet-fit');
  const fitAndroid=()=>{
   const w=document.documentElement.clientWidth,h=window.visualViewport?.height||window.innerHeight;
-  const landscape=w>=700&&matchMedia('(orientation:landscape)').matches;
+  const tablet=guideDevice()==='ipad'||(/Android/i.test(navigator.userAgent)&&(!/Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)>=600));
+  const landscape=tablet&&w>=600;
   document.documentElement.classList.toggle('roc-tablet-wide',landscape);
   const header=document.querySelector('main>header'),meta=document.querySelector('.play .meta'),edition=document.querySelector('.board-edition'),tools=$('tools');
   const height=e=>e?.getBoundingClientRect().height||0;
@@ -125,6 +126,18 @@ if(/Android/i.test(navigator.userAgent)||/iPad/i.test(navigator.userAgent)||(nav
   const available=Math.max(180,(h-fixed)/1.18);
   const size=Math.floor(Math.min(590,w-24,landscape?w*.48:w-24,autoHeight.checked?available:590));
   document.documentElement.style.setProperty('--android-board',Math.max(160,size)+'px');
+  if(landscape&&autoHeight.checked){
+   // Measure actual bottom of controls, including grid gaps and artwork header.
+   const bottom=()=>Math.max($('tools').getBoundingClientRect().bottom,$('numbers').getBoundingClientRect().bottom);
+   let fitted=Math.max(160,Math.min(590,w-24,Math.floor(w*.78)));
+   if(w>h)fitted=Math.min(fitted,Math.floor(w*.48));
+   for(let i=0;i<5;i++){
+    document.documentElement.style.setProperty('--android-board',fitted+'px');
+    const excess=bottom()-h+12;
+    if(excess<=0||fitted<=160)break;
+    fitted=Math.max(160,Math.floor(fitted-excess));
+   }
+  }
   requestAnimationFrame(alignArtwork);
  };
  let fitFrame=0;const scheduleFit=()=>{cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitAndroid)};
