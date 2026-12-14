@@ -41,3 +41,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 0.3.5: Optional local profile creation and switching directly on the bilingual welcome screen. Guest remains default. Upload extracted contents to repository root, not the ZIP. GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
 
 0.3.7: Floating bilingual heart-level tooltip on mouse hover, keyboard focus or touch. No board layout changes. Existing local storage keys retained.
+
+0.3.8: New ROC gold Sudoku app icons, browser favicons, Apple touch icon and Android maskable icon. Cache updated; game logic unchanged.
