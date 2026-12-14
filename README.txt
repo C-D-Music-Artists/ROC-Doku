@@ -72,4 +72,6 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 
 1.0.2: Seven song editions: board-centered artwork, smaller framed covers, equal clearance. Three special editions unchanged.
 
-1.0.3 final: version-aware updater, manual check, larger responsive toolbar and timer.
+1.0.4 final: version-aware updater, manual check, larger responsive toolbar and timer.
+
+1.0.4: Android viewport fitting, persistent build label, startup/pageshow version check, network-only version metadata. Existing storage keys retained. Old ROC-Doku caches removed on worker activation, not browser storage. Device and legacy migration tests pending.

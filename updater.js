@@ -2,7 +2,7 @@
 // Updates are staged by the browser; activation requires explicit consent.
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
- const VERSION='1.0.3';
+ const VERSION='1.0.4';
  const newer=(a,b)=>{if(!/^\d+\.\d+\.\d+$/.test(a))return false;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;};
  const backupKey='roc-update-backup-v1';
  const isData=k=>k==='roc-profiles'||k==='roc-active-profile'||/^roc-doku-v01(?::|$)|^roc-doku-stats(?::|$)|^roc-display-/.test(k);
@@ -27,7 +27,7 @@
  manualLabel();document.addEventListener('click',manualLabel);
  async function check(user=false){if(checking||requested||!reg)return;checking=true;try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version');const v=(await r.json()).version;if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v))throw Error('version');online=v;if(newer(v,VERSION))await reg.update();offer();if(user)status.textContent=newer(v,VERSION)?tr('Neue Version: ','New version: ')+v:tr('ROC-Doku ist auf dem neuesten Stand.','ROC-Doku is up to date.');}catch(e){online=null;offer();if(user)status.textContent=tr('Update-Prüfung derzeit nicht möglich.','Unable to check for updates.');}finally{checking=false;}}
  manual.onclick=()=>check(true);
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer();});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});setInterval(()=>{if(!document.hidden)check();},300000);check();}).catch(()=>{status.textContent=tr('Updater nicht verfügbar.','Updater unavailable.');});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer();});});window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});setInterval(()=>{if(!document.hidden)check();},300000);check();}).catch(()=>{status.textContent=tr('Updater nicht verfügbar.','Updater unavailable.');});
  if(sessionStorage.getItem('roc-update-target')===VERSION){sessionStorage.removeItem('roc-update-target');setTimeout(()=>alert(tr('Aktualisierung erfolgreich: ','Update successful: ')+VERSION),300);}
  const close=document.createElement('button');close.type='button';close.textContent='✕';close.setAttribute('aria-label','Close / Schließen');close.onclick=()=>{if(!requested)dialog.close();};dialog.prepend(close);
  // Recovery is explicit: never overwrite newer progress automatically.

@@ -110,3 +110,21 @@ $('heartClose').addEventListener('click',closeHeartDialog);$('heartX').addEventL
 $('nextGame').onclick=()=>{s.rewardPending=false;save();closeHeartDialog();start(levels[career().index])};$('retryGame').onclick=()=>{closeHeartDialog();Object.assign(s,{cells:[...s.given],wrongCells:{},elapsed:0,hints:0,errors:0,strikes:0,done:false,lost:false,lossPending:false,record:false,breakUntil:0});selected=-1;activeNumber=0;history=[];render()};
 
 const keyboardEnabled=$('keyboardEnabled'),showNumbers=$('showNumbers'),autoHeight=$('autoHeight');const desktopQuery=matchMedia('(min-width:901px) and (pointer:fine)');function updateDisplayOptions(){const de=s.lang==='de';$('showNumbersLabel').textContent=de?'Zahlenleiste am PC anzeigen':'Show desktop number pad';$('keyboardEnabledLabel').textContent=de?'Tastatursteuerung aktivieren':'Enable keyboard controls';$('autoHeightLabel').textContent=de?'Automatisch an Bildschirmhöhe anpassen':'Fit to screen height';$('topSettings').textContent=de?'⚙ Einstellungen':'⚙ Settings';document.documentElement.classList.toggle('hide-desktop-pad',desktopQuery.matches&&!showNumbers.checked&&keyboardEnabled.checked);document.documentElement.classList.toggle('no-auto-height',!autoHeight.checked);}$('topSettings').onclick=()=>{settingsPanel.open=true;settingsClose.focus()};for(const el of [keyboardEnabled,showNumbers,autoHeight]){el.checked=localStorage.getItem('roc-display-'+el.id)!=='false';el.onchange=()=>{localStorage.setItem('roc-display-'+el.id,String(el.checked));updateDisplayOptions()}}desktopQuery.addEventListener('change',updateDisplayOptions);new MutationObserver(updateDisplayOptions).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});updateDisplayOptions();
+
+// Android only: fit the board against actual visible height; retain scroll on small screens.
+if(/Android/i.test(navigator.userAgent)){
+ document.documentElement.classList.add('roc-android');
+ const fitAndroid=()=>{
+  const w=document.documentElement.clientWidth,h=window.visualViewport?.height||window.innerHeight;
+  const landscape=w>=700&&matchMedia('(orientation:landscape)').matches;
+  const header=document.querySelector('main>header'),meta=document.querySelector('.play .meta'),edition=document.querySelector('.board-edition'),tools=$('tools');
+  const height=e=>e?.getBoundingClientRect().height||0;
+  const fixed=height(header)+height(meta)+height(edition)+Math.max(36,height(tools))+(landscape?48:96)+32;
+  const available=Math.max(180,(h-fixed)/1.18);
+  const size=Math.floor(Math.min(590,w-24,landscape?w*.48:w-24,autoHeight.checked?available:590));
+  document.documentElement.style.setProperty('--android-board',Math.max(160,size)+'px');
+  requestAnimationFrame(alignArtwork);
+ };
+ let fitFrame=0;const scheduleFit=()=>{cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitAndroid)};
+ window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);window.addEventListener('orientationchange',scheduleFit);autoHeight.addEventListener('change',scheduleFit);scheduleFit();
+}

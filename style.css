@@ -304,3 +304,22 @@ body main>header .toolbar #theme{font-size:clamp(13px,1.25vw,17px)}
 body .play .meta #timer{font-size:clamp(15px,1.82vw,26px);font-weight:800;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
 body .play .meta :is(#progress,#mistakes){font-size:clamp(12px,1.05vw,15px);white-space:nowrap}
 @media(max-width:600px){body main>header .toolbar :is(#level,#theme){font-size:clamp(12px,3.5vw,16px)}body .play .meta #timer{font-size:clamp(13px,4vw,20px)}body .play .meta :is(#progress,#mistakes){font-size:clamp(10px,2.9vw,13px)}body .play .meta{gap:3px;padding-inline:4px}}
+/* 1.0.4: build label and Android-only viewport layout */
+#buildVersion{position:fixed;bottom:5px;left:8px;color:#e5c27b;background:#091421d9;padding:2px 6px;border-radius:4px;font-size:11px;z-index:6;pointer-events:none}
+html.roc-android body{width:100%;max-width:100%;overflow-x:hidden;background-position:center top!important}
+html.roc-android body main{width:100%;max-width:100%;margin-inline:auto;box-sizing:border-box}
+html.roc-android body main>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand settings' 'toolbar toolbar';width:min(100%,760px);gap:3px;min-height:0!important}
+html.roc-android body main>header .brand-lockup{grid-area:brand;position:static!important;max-width:none;align-items:center;justify-self:center;white-space:normal}
+html.roc-android body main>header .brand-lockup strong{font-size:clamp(17px,3vw,24px)}
+html.roc-android body #topSettings{grid-area:settings;position:static!important;display:block!important;margin:0;min-height:36px}
+html.roc-android body main>header .toolbar{grid-area:toolbar;width:100%;max-width:none;min-width:0}
+html.roc-android body .christmas-title{display:none!important}
+html.roc-android body .play{--board-size:var(--android-board, min(88vw, 460px));margin-inline:auto;left:0!important;gap:3px!important}
+html.roc-android body #heartSlots{width:100%;max-width:540px;margin-inline:0;aspect-ratio:5.7}
+html.roc-android body #heartSlots .roc-heart{font-size:clamp(13px,3vw,24px)}
+html.roc-android body #numbers{margin:0;gap:4px}
+html.roc-android body #numbers button{min-height:44px!important;height:44px}
+html.roc-android body #tools{margin:0;flex-wrap:wrap}
+html.roc-android body #tools button{min-height:36px}
+@media (orientation:landscape) and (min-width:700px){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media (max-width:699px),(orientation:portrait){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(5,minmax(0,1fr))}}
