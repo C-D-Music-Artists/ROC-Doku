@@ -43,3 +43,7 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 0.3.7: Floating bilingual heart-level tooltip on mouse hover, keyboard focus or touch. No board layout changes. Existing local storage keys retained.
 
 0.3.8: New ROC gold Sudoku app icons, browser favicons, Apple touch icon and Android maskable icon. Cache updated; game logic unchanged.
+
+0.3.9: Seven vector cover frames, centered enlarged desktop artwork, bilingual welcome installation button.
+
+0.3.10: Bilingual device-specific installation modal with native install button when available; existing gameplay and artwork unchanged.
