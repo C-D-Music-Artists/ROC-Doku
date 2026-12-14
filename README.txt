@@ -47,3 +47,7 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 0.3.9: Seven vector cover frames, centered enlarged desktop artwork, bilingual welcome installation button.
 
 0.3.10: Bilingual device-specific installation modal with native install button when available; existing gameplay and artwork unchanged.
+
+0.3.11: Reward dialog close handlers and touch-friendly X; singular/plural win labels in German and English.
+
+0.3.12: Seasonal start edition always follows local date; manual selection is session-only and expires on seasonal transition. Existing storage keys retained.
