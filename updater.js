@@ -2,7 +2,7 @@
 // Updates are staged by the browser; activation requires explicit consent.
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
- const VERSION='1.0.6';
+ const VERSION='1.0.7';
  const newer=(a,b)=>{if(!/^\d+\.\d+\.\d+$/.test(a))return false;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;};
  const backupKey='roc-update-backup-v1';
  const isData=k=>k==='roc-profiles'||k==='roc-active-profile'||/^roc-doku-v01(?::|$)|^roc-doku-stats(?::|$)|^roc-display-/.test(k);

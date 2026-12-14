@@ -306,54 +306,26 @@ body .play .meta :is(#progress,#mistakes){font-size:clamp(12px,1.05vw,15px);whit
 @media(max-width:600px){body main>header .toolbar :is(#level,#theme){font-size:clamp(12px,3.5vw,16px)}body .play .meta #timer{font-size:clamp(13px,4vw,20px)}body .play .meta :is(#progress,#mistakes){font-size:clamp(10px,2.9vw,13px)}body .play .meta{gap:3px;padding-inline:4px}}
 /* 1.0.4: build label and Android-only viewport layout */
 #buildVersion{position:fixed;bottom:5px;left:8px;color:#e5c27b;background:#091421d9;padding:2px 6px;border-radius:4px;font-size:11px;z-index:6;pointer-events:none}
-html.roc-android body{width:100%;max-width:100%;overflow-x:hidden;background-position:center top!important}
-html.roc-android body main{width:100%;max-width:100%;margin-inline:auto;box-sizing:border-box}
-html.roc-android body main>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand settings' 'toolbar toolbar';width:min(100%,760px);gap:3px;min-height:0!important}
-html.roc-android body main>header .brand-lockup{grid-area:brand;position:static!important;max-width:none;align-items:center;justify-self:center;white-space:normal}
-html.roc-android body main>header .brand-lockup strong{font-size:clamp(17px,3vw,24px)}
-html.roc-android body #topSettings{grid-area:settings;position:static!important;display:block!important;margin:0;min-height:36px}
-html.roc-android body main>header .toolbar{grid-area:toolbar;width:100%;max-width:none;min-width:0}
-html.roc-android body .christmas-title{display:none!important}
-html.roc-android body .play{--board-size:var(--android-board, min(88vw, 460px));margin-inline:auto;left:0!important;gap:3px!important}
-html.roc-android body #heartSlots{width:100%;max-width:540px;margin-inline:0;aspect-ratio:5.7}
-html.roc-android body #heartSlots .roc-heart{font-size:clamp(13px,3vw,24px)}
-html.roc-android body #numbers{margin:0;gap:4px}
-html.roc-android body #numbers button{min-height:44px!important;height:44px}
-html.roc-android body #tools{margin:0;flex-wrap:wrap}
-html.roc-android body #tools button{min-height:36px}
-@media (orientation:landscape) and (min-width:700px){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr))}}
-@media (max-width:699px),(orientation:portrait){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* 1.0.5 tablet landscape and game over */
-html.roc-tablet-wide body main>header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);grid-template-areas:'brand toolbar settings';width:100%!important;max-width:none!important;align-items:start;gap:4px;padding:3px 6px!important;box-sizing:border-box}
-html.roc-tablet-wide body main>header .brand-lockup{grid-area:brand;position:static!important;display:flex!important;max-width:none;white-space:nowrap;align-items:center;justify-self:start;background:#091421cc;border-radius:5px;padding:2px}
-html.roc-tablet-wide body main>header .brand-lockup strong{font-size:clamp(12px,1.65vw,24px)}
-html.roc-tablet-wide body main>header .brand-lockup span{font-size:10px}
-html.roc-tablet-wide body main>header .toolbar{grid-area:toolbar;width:100%;min-width:0;margin:0!important;max-width:none}
-html.roc-tablet-wide body #topSettings{grid-area:settings;position:static!important;display:block!important;justify-self:end;font-size:12px;padding:5px;min-height:32px}
-html.roc-tablet-wide body .christmas-title{display:none!important}
-html.roc-tablet-wide body .play{--board-size:var(--android-board, min(48vw,460px));margin-inline:auto;left:0!important;gap:3px!important}
-html.roc-tablet-wide body #heartSlots{width:100%;max-width:540px;margin-inline:0;aspect-ratio:5.7}
-html.roc-tablet-wide body #numbers,html.roc-tablet-wide body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-html.roc-tablet-wide body #numbers button{height:40px;min-height:40px!important;padding:2px}
-html.roc-tablet-wide body #tools{flex-direction:row;flex-wrap:wrap;gap:3px}
 #gameOver{box-sizing:border-box;width:min(520px,92vw);max-height:90dvh;overflow:auto;background:#091421;color:#f4d98e;border:2px solid #c6a15b;border-radius:16px;padding:clamp(14px,4vw,30px);text-align:center;box-shadow:0 0 35px #000b}
 #gameOver::backdrop{background:#000b}#overTitle{font-size:clamp(28px,6vw,48px);color:#ff8580;margin:0 0 14px}#overStats{font-weight:bold;font-size:1.15rem}#gameOver button{display:block;width:100%;min-height:44px;margin:9px 0;padding:10px;white-space:normal}#overNew{background:#c6a15b;color:#091421;font-weight:bold}
-/* 1.0.6: tablet header and measured viewport fit in both orientations. */
-html.roc-tablet-wide body main{width:100%!important;max-width:100%!important;box-sizing:border-box;padding:4px 8px!important;gap:3px!important;margin-inline:auto}
-html.roc-tablet-wide body main>header{grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);min-height:0!important}
-html.roc-tablet-wide body main>header .brand-lockup{align-items:flex-start;justify-self:start;white-space:nowrap;line-height:1.05}
-html.roc-tablet-wide body main>header .brand-lockup strong{font-size:clamp(12px,1.65vw,24px)}
-html.roc-tablet-wide body main>header .toolbar{display:flex;flex-wrap:nowrap;gap:3px;margin:0!important}
-html.roc-tablet-wide body main>header .toolbar>*{min-width:0;flex:1;padding:5px 3px}
-html.roc-tablet-wide body .play{width:var(--android-board)!important;grid-template-columns:minmax(0,1fr)!important;--board-size:var(--android-board);gap:3px!important}
-html.roc-tablet-wide body #board{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1}
-html.roc-tablet-wide body #numbers{margin:0!important}
-html.roc-tablet-wide body #numbers button{height:44px;min-height:44px!important;font-size:18px}
-html.roc-tablet-wide body #tools{margin:0!important;flex-wrap:nowrap}
-html.roc-tablet-wide body #tools button{min-height:36px;padding:3px}
-html.roc-tablet-wide body .settings:not([open]){display:none!important}
-html.roc-tablet-wide body #heartSlots{max-width:100%;width:100%;margin:0;aspect-ratio:5.7}
-html.roc-tablet-wide body .play .meta{gap:3px;padding-inline:4px}
-html.roc-tablet-wide body .play .meta #timer{font-size:clamp(14px,2.1vw,24px)}
-html.roc-tablet-wide body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr))}
-@media(max-width:740px){html.roc-tablet-wide body main>header{grid-template-columns:1fr auto;grid-template-areas:'brand settings' 'toolbar toolbar'}}
+
+@media (pointer:coarse), (max-width:900px) {
+body main {width:100%!important;max-width:none!important;padding:4px 8px!important;gap:4px!important;}
+body main>header {display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand settings' 'toolbar toolbar';width:100%!important;max-width:none!important;min-height:0!important;gap:4px!important;padding:0!important;align-items:center;}
+body main>header .brand-lockup {grid-area:brand;display:flex!important;position:static!important;max-width:none!important;align-items:flex-start!important;justify-self:start!important;text-align:left!important;white-space:nowrap;line-height:1.1;}
+body main>header .brand-lockup strong {font-size:clamp(18px,2.5vw,28px);}
+body main>header .brand-lockup span {font-size:12px;}
+body main>header #topSettings {grid-area:settings;display:block!important;position:static!important;justify-self:end;margin:0;min-height:36px;font-size:12px;}
+body main>header .toolbar {grid-area:toolbar;display:flex!important;width:100%!important;max-width:none!important;min-width:0;margin:0!important;gap:4px;flex-wrap:nowrap!important;}
+body main>header .toolbar>* {min-width:0;flex:1;padding:4px;}
+body .play {--board-size:var(--touch-board,min(90vw,540px));width:var(--board-size)!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:'meta' 'hearts' 'edition' 'board' 'numbers' 'tools'!important;left:0!important;gap:4px!important;margin-inline:auto;}
+body .play #board {width:100%!important;height:auto!important;aspect-ratio:1;}
+body #heartSlots {width:100%;max-width:100%;margin:0;padding:0;aspect-ratio:5.7;}
+body #numbers,body #numbers.keypad-two {grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;margin:0!important;}
+body #numbers button {height:46px!important;min-height:46px!important;font-size:22px;}
+body #tools {flex-direction:row;flex-wrap:wrap;gap:4px;margin:0!important;}
+body #tools button {min-height:40px;padding:4px;}
+body .settings:not([open]) {display:none!important;}
+html body {overflow-x:hidden;}
+}
+@media (pointer:coarse) and (min-width:700px) {body main>header {grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'brand toolbar settings';gap:8px!important;}}

@@ -111,38 +111,24 @@ $('nextGame').onclick=()=>{s.rewardPending=false;save();closeHeartDialog();start
 
 const keyboardEnabled=$('keyboardEnabled'),showNumbers=$('showNumbers'),autoHeight=$('autoHeight');const desktopQuery=matchMedia('(min-width:901px) and (pointer:fine)');function updateDisplayOptions(){const de=s.lang==='de';$('showNumbersLabel').textContent=de?'Zahlenleiste am PC anzeigen':'Show desktop number pad';$('keyboardEnabledLabel').textContent=de?'Tastatursteuerung aktivieren':'Enable keyboard controls';$('autoHeightLabel').textContent=de?'Automatisch an Bildschirmhöhe anpassen':'Fit to screen height';$('topSettings').textContent=de?'⚙ Einstellungen':'⚙ Settings';document.documentElement.classList.toggle('hide-desktop-pad',desktopQuery.matches&&!showNumbers.checked&&keyboardEnabled.checked);document.documentElement.classList.toggle('no-auto-height',!autoHeight.checked);}$('topSettings').onclick=()=>{settingsPanel.open=true;settingsClose.focus()};for(const el of [keyboardEnabled,showNumbers,autoHeight]){el.checked=localStorage.getItem('roc-display-'+el.id)!=='false';el.onchange=()=>{localStorage.setItem('roc-display-'+el.id,String(el.checked));updateDisplayOptions()}}desktopQuery.addEventListener('change',updateDisplayOptions);new MutationObserver(updateDisplayOptions).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});updateDisplayOptions();
 
-// Android only: fit the board against actual visible height; retain scroll on small screens.
-if(/Android/i.test(navigator.userAgent)||/iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
- if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('roc-android');
- document.documentElement.classList.add('roc-tablet-fit');
- const fitAndroid=()=>{
-  const w=document.documentElement.clientWidth,h=window.visualViewport?.height||window.innerHeight;
-  const tablet=guideDevice()==='ipad'||(/Android/i.test(navigator.userAgent)&&(!/Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)>=600));
-  const landscape=tablet&&w>=600;
-  document.documentElement.classList.toggle('roc-tablet-wide',landscape);
-  const header=document.querySelector('main>header'),meta=document.querySelector('.play .meta'),edition=document.querySelector('.board-edition'),tools=$('tools');
-  const height=e=>e?.getBoundingClientRect().height||0;
-  const fixed=height(header)+height(meta)+height(edition)+Math.max(36,height(tools))+(landscape?48:96)+height($('careerDisplay'))+height($('heartCount'))+height($('status'))+45;
-  const available=Math.max(180,(h-fixed)/1.18);
-  const size=Math.floor(Math.min(590,w-24,landscape?w*.48:w-24,autoHeight.checked?available:590));
-  document.documentElement.style.setProperty('--android-board',Math.max(160,size)+'px');
-  if(landscape&&autoHeight.checked){
-   // Measure actual bottom of controls, including grid gaps and artwork header.
-   const bottom=()=>Math.max($('tools').getBoundingClientRect().bottom,$('numbers').getBoundingClientRect().bottom);
-   let fitted=Math.max(160,Math.min(590,w-24,Math.floor(w*.78)));
-   if(w>h)fitted=Math.min(fitted,Math.floor(w*.48));
-   for(let i=0;i<5;i++){
-    document.documentElement.style.setProperty('--android-board',fitted+'px');
-    const excess=bottom()-h+12;
-    if(excess<=0||fitted<=160)break;
-    fitted=Math.max(160,Math.floor(fitted-excess));
-   }
-  }
-  requestAnimationFrame(alignArtwork);
- };
- let fitFrame=0;const scheduleFit=()=>{cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitAndroid)};
- window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);window.addEventListener('orientationchange',scheduleFit);autoHeight.addEventListener('change',scheduleFit);scheduleFit();
+const touchLayout=matchMedia('(pointer:coarse), (max-width:900px)');
+let fitFrame=0;
+function fitTouch(){
+ if(!touchLayout.matches){document.documentElement.style.removeProperty('--touch-board');return;}
+ const w=document.documentElement.clientWidth,h=window.visualViewport?.height||window.innerHeight;
+ const root=document.documentElement, board=$('board'), tools=$('tools'), numbers=$('numbers');
+ let size=Math.floor(Math.min(590,w-24,w>h?w*.55:w-24));
+ const floor=Math.min(size,250);
+ if(autoHeight.checked){for(let i=0;i<8;i++){
+ root.style.setProperty('--touch-board',size+'px');
+ const excess=Math.max(tools.getBoundingClientRect().bottom,numbers.getBoundingClientRect().bottom,board.getBoundingClientRect().bottom)+12-h;
+ if(excess<=0||size<=floor)break;size=Math.max(floor,Math.floor(size-excess));}}
+ root.style.setProperty('--touch-board',size+'px');requestAnimationFrame(alignArtwork);
 }
+function scheduleFit(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitTouch);}
+window.addEventListener('resize',scheduleFit);window.visualViewport?.addEventListener('resize',scheduleFit);window.addEventListener('orientationchange',scheduleFit);autoHeight.addEventListener('change',scheduleFit);touchLayout.addEventListener('change',scheduleFit);
+new MutationObserver(scheduleFit).observe(document.body,{attributes:true,attributeFilter:['class','data-layout']});
+$('welcomeStart').addEventListener('click',scheduleFit);$('welcomeNew').addEventListener('click',scheduleFit);scheduleFit();
 
 function showGameOver(){const de=s.lang==='de',d=$('gameOver');$('overTitle').textContent=de?'SPIEL BEENDET!':'GAME OVER';$('overReason').textContent=de?'Du hast die maximal zulässige Fehleranzahl erreicht.':'You reached the maximum number of errors.';$('overStats').textContent=names[levels.indexOf(+s.level)]+' · '+clockFmt(s.elapsed||0)+' · '+(de?'Fehler: ':'Errors: ')+s.strikes+' / '+limit()+' · '+s.cells.filter(Boolean).length+' / 81';$('overSafe').textContent=de?'Deine Herzen und bisherigen Spielerfolge bleiben erhalten.':'Your hearts and achievements are safe.';$('overNew').textContent=de?'Neues Spiel starten':'Start new game';$('overRetry').textContent=de?'Erneut versuchen':'Retry puzzle';$('overExit').textContent=de?'Spiel verlassen':'Leave game';if(!d.open)d.showModal();}
 function leaveLost(){s.lossPending=false;welcome=true;paused=false;save();$('gameOver').close();render();}
