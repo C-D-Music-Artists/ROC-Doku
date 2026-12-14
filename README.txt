@@ -57,3 +57,17 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 0.3.14: Bilingual PWA size information on welcome screen and installation guide. Approx. 6 MB application files, not a maximum device storage guarantee. Cache updated.
 
 0.3.15: Updated bilingual PWA description; removed package size from user-facing text. No separate installation package required; local storage varies. Cache updated.
+
+0.4.1: Universal Installation Manager. Bilingual Safari and Chrome iOS guides, browser ordering, detectable OS version, default-browser and local progress notices.
+
+0.4.1: Equal-width keypad buttons, board-width responsive 10/5 columns, eraser icon.
+
+0.4.2: adaptive desktop header, enlarged guitar, compact keypad, persistent display options and eraser icon.
+
+0.4.3: edition label above board, outer-margin branding, larger hearts, single pending error and duplicate-input protection.
+
+1.0.0 Official Release: bilingual stage and game level congratulations, next-level Classic error limit, persistent pending reward until dismissal, final champion celebration.
+
+1.0.1: staged service worker, optional update, local backup and explicit recovery. First migration from legacy worker may require closing all app tabs.
+
+1.0.2: Seven song editions: board-centered artwork, smaller framed covers, equal clearance. Three special editions unchanged.

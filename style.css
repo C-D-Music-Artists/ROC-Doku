@@ -248,3 +248,52 @@ body.song-edition.colour #songArtwork{display:none;}
 #install[hidden],#welcomeInstall[hidden]{display:none!important}
 
 .pwa-info{font-size:12px;line-height:1.45;color:#f3e1b9;margin:6px auto;max-width:420px;}
+
+#installGuide .apple-browser{border:1px solid #79633c;border-radius:12px;padding:14px;margin:16px 0}#installGuide .apple-current{border-color:#f4d98e}#installGuide .apple-browser small{display:inline-block;font-size:.75rem;font-weight:normal;color:#e5c27b;margin-left:6px}#installGuide .apple-notice p{margin:8px 0;line-height:1.5}
+
+#careerDisplay{display:block;color:#f4d98e;font-size:12px;font-weight:bold} #numbers button{touch-action:manipulation;user-select:none;-webkit-user-select:none} #numbers #erase{font-size:0} #numbers #erase::after{content:'⌫';font-size:24px} @media(max-width:600px){body #numbers{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px} body #numbers button{min-height:48px!important;font-size:23px;padding:4px!important} body #numbers #erase{font-size:0} } .roc-fireworks{position:absolute;inset:0;pointer-events:none;overflow:hidden}.roc-fireworks i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);opacity:0;animation:rocburst 1.2s ease-out both}@keyframes rocburst{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}} #heartDialog{max-height:85dvh;overflow:auto} #heartDialog button{touch-action:manipulation;min-height:44px}
+
+/* 0.4.1: keypad follows the actual board width, not viewport width. */
+body #numbers { display:grid!important; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; width:100%; min-width:0; box-sizing:border-box; container-type:inline-size; }
+body #numbers button { box-sizing:border-box; width:100%; min-width:0; height:48px; min-height:48px!important; padding:0!important; margin:0; display:flex; align-items:center; justify-content:center; font-size:22px; }
+body #numbers #erase { font-size:0; }
+body #numbers #erase::after { content:none; }
+body #numbers #erase svg { width:24px; height:24px; color:#f4d98e; }
+@media(max-width:600px){body #numbers{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}}
+body #numbers.keypad-two {grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+
+/* 0.4.2 adaptive layout */
+#topSettings{display:none} body #numbers{gap:4px}body #numbers.keypad-two{gap:5px}body #numbers button{height:44px;min-height:44px!important}body #numbers #erase{opacity:1}body #numbers #erase:disabled{opacity:1;cursor:default}body #numbers #erase svg{display:block;width:24px;height:24px;color:#f4d98e}body #numbers #erase:disabled svg{opacity:.7}
+@media(min-width:901px) and (pointer:fine){
+body main{padding:4px 12px!important;gap:3px!important}body main>header{position:relative;width:min(96vw,calc(100dvh * 1.5));max-width:none!important;min-height:32px!important;padding:0!important;justify-content:center;flex-wrap:nowrap!important}body main>header .brand-lockup{display:flex!important;position:absolute;left:0;top:-35px;align-items:flex-start}body main>header .brand-lockup strong{font-size:clamp(19px,2vw,29px)}body main>header .brand-lockup span{font-size:12px}body main>header .toolbar{flex:0 1 65%!important;max-width:720px;margin:0!important;gap:5px}#topSettings{display:block;position:absolute;right:0;top:-32px;font-size:12px;padding:5px 9px}body .christmas-title{min-height:32px;justify-content:center}body .christmas-title strong,body .christmas-title em{display:none!important}body .christmas-title span{font-size:clamp(15px,2.4dvh,23px);padding:3px 12px}body .play{--board-size:min(43vw,590px,max(180px,calc(100dvh - 255px)));width:var(--board-size)!important;grid-template-columns:var(--board-size)!important;grid-template-areas:'meta' 'hearts' 'board' 'numbers' 'tools'!important;left:0!important;gap:3px!important}body #heartSlots{width:128%;max-width:680px;aspect-ratio:5.7;margin-left:-14%;margin-right:-14%}body #heartSlots .roc-heart{font-size:clamp(16px,3.2dvh,29px)}body #hearts{overflow:visible}body #numbers,body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}body #numbers button{height:32px;min-height:32px!important;font-size:17px}body #numbers #erase svg{width:20px;height:20px}body #tools{flex-direction:row;gap:3px}body #tools button{min-height:28px;padding:3px}body .settings:not([open]){display:none}html.hide-desktop-pad body #numbers{display:none!important}html.hide-desktop-pad body .play{--board-size:min(43vw,590px,max(180px,calc(100dvh - 220px)))}html.no-auto-height body .play{--board-size:min(43vw,590px)}
+}
+@media(max-width:900px),(pointer:coarse){body #numbers,body #numbers.keypad-two{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}body #numbers button{height:44px;min-height:44px!important}body #heartSlots{width:100%;max-width:540px}}
+
+/* 0.4.3: edition label and single-error layout */
+body .board-edition{grid-area:edition;display:flex;justify-content:center;align-items:center;text-align:center;min-width:0;margin:0;font-family:Georgia,serif}
+body .board-edition span{font-size:clamp(14px,2.4dvh,23px);line-height:1.1;font-weight:bold;font-style:italic;background:linear-gradient(#c92a25,#78070b 55%,#a51417);border:1px solid #eac15e;border-radius:12px;padding:3px 12px;color:#fff0c8;box-shadow:0 2px 8px #000}
+body.colour .board-edition span{background:linear-gradient(105deg,#9e1688,#124dc2,#007e79,#7d6900,#a41e29)}
+body.newyear .board-edition span{background:linear-gradient(#6f4616,#1d1209,#8b591e)}
+body.song-edition .board-edition span{background:linear-gradient(120deg,#17151b,var(--song-accent),#17151b)}
+body .play{grid-template-areas:'meta' 'hearts' 'edition' 'board' 'numbers' 'tools'!important}
+body #heartSlots .roc-heart{font-size:clamp(19px,4.2dvh,38px)}
+@media(min-width:901px) and (pointer:fine){
+body main>header .brand-lockup{position:fixed;left:8px;top:6px;max-width:calc((100vw - min(100vw,150dvh))/2 - 12px);align-items:center;white-space:nowrap;z-index:5}
+body main>header .brand-lockup strong{font-size:clamp(15px,1.55vw,28px)}
+body main>header .brand-lockup span{font-size:12px}
+body #topSettings{position:fixed;right:8px;top:6px;z-index:5}
+body .christmas-title{display:none!important}
+body #heartSlots .roc-heart{font-size:clamp(21px,4.4dvh,39px)}
+body #heartSlots{padding-left:4%;padding-right:26%}
+body .play{--board-size:min(43vw,590px,max(180px,calc(100dvh - 275px)))}
+html.hide-desktop-pad body .play{--board-size:min(43vw,590px,max(180px,calc(100dvh - 240px)))}
+}
+@media(min-width:901px) and (pointer:fine) and (max-aspect-ratio: 19/10){body main>header .brand-lockup{position:static;max-width:none;flex-shrink:0;background:#091421;border-radius:6px;padding:3px 6px}body main>header .brand-lockup strong{font-size:clamp(15px,1.5vw,23px)}body #topSettings{position:static;flex-shrink:0}body main>header .toolbar{min-width:0;flex:1!important}}
+@media(max-width:900px),(pointer:coarse){body .christmas-title{min-height:0}body #heartSlots .roc-heart{font-size:clamp(17px,5vw,29px)}}
+
+#heartDialog.level-celebration #heartTitle{color:#ffe09a;font-size:clamp(1.6rem,5vw,2.5rem)}
+#heartDialog.level-celebration #heartProgress{font-size:clamp(1.3rem,4vw,2rem);font-weight:800;color:#ffe09a} #heartDialog.level-celebration #heartAward{line-height:1.55} #heartDialog.level-celebration #nextGame{background:#d7b465;color:#151519;font-weight:800} #heartDialog .roc-fireworks{pointer-events:none}
+#updateNotice{position:fixed;bottom:12px;right:12px;z-index:90;background:#c6a15b;color:#101b2a;border:1px solid #f4d98e;border-radius:10px;padding:10px 15px;font-weight:bold}#updateNotice[hidden]{display:none}#updateDialog{max-width:min(440px,90vw);max-height:85dvh;overflow:auto;background:#091421;color:#f4d98e;border:1px solid #c6a15b;border-radius:16px;padding:22px;text-align:center}#updateDialog::backdrop{background:#000a}#updateDialog button{display:block;width:100%;margin:10px 0;padding:12px;white-space:normal}#updateNow{background:#c6a15b;color:#091421}#updateError{color:#ffb5a8}
+
+/* 1.0.2: align song artwork to the actual Sudoku board, including frame clearance. */
+@media(min-width:761px){body.song-edition:not(.colour):not(.christmas):not(.newyear) #songArtwork :is(#editionCover,#editionScene,#coverFrame){top:var(--art-y,50%);transform:translate(-50%,-50%);height:auto;max-height:none;object-fit:contain;}body.song-edition:not(.colour):not(.christmas):not(.newyear) #songArtwork #editionCover{left:var(--left-x,16%);width:var(--cover-w,23%);}body.song-edition:not(.colour):not(.christmas):not(.newyear) #songArtwork #coverFrame{left:var(--left-x,16%);width:calc(var(--cover-w,23%) * 1.16);}body.song-edition:not(.colour):not(.christmas):not(.newyear) #songArtwork #editionScene{left:var(--right-x,84%);right:auto;width:var(--scene-w,25%);}}
