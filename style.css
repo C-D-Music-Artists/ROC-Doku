@@ -229,3 +229,22 @@ body.song-edition.colour #songArtwork{display:none;}
 
 /* 0.3.11: touch-friendly reward modal */
 #heartDialog{max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding:48px 18px 18px}#heartX{position:absolute;top:5px;right:5px;min-width:44px;min-height:44px;font-size:26px;line-height:1;z-index:2}#heartClose{min-height:48px;min-width:140px;touch-action:manipulation}#heartDialog .victory-heart{pointer-events:none}
+
+/* 0.3.13 Apple installation assistant */
+#installGuide .apple-assistant{border:1px solid #b89a5c;border-radius:16px;padding:16px;margin:12px 0 24px;background:linear-gradient(145deg,#172231,#0b111c);color:#f5e9d1}
+#installGuide .apple-assistant h3{color:#f4d98e;font-size:1.35rem;margin:0 0 8px}
+#installGuide .apple-step{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:14px;padding:18px 0;border-top:1px solid #79633c}
+#installGuide .apple-step h4{font-size:1.1rem;color:#f4d98e;margin:0 0 6px}
+#installGuide .apple-step p,#installGuide .apple-finish p{margin:0;line-height:1.5}
+#installGuide .apple-symbol{width:54px;height:54px;display:grid;place-items:center;border:1px solid #b89a5c;border-radius:12px;color:#f4d98e;background:#101a28;animation:appleGlow 3s ease-in-out infinite}
+#installGuide .apple-symbol svg{width:34px;height:34px}
+#installGuide .apple-finish{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #79633c}
+#installGuide .apple-finish img{width:54px;height:54px;border-radius:12px}
+#installGuide .apple-note{font-size:.85rem;color:#d4c6ac;line-height:1.45}
+#installGuide .apple-notice{padding:10px;border:1px solid #b89a5c;border-radius:8px;overflow-wrap:anywhere}
+#installGuide .apple-notice a{color:#f4d98e}
+@keyframes appleGlow{50%{box-shadow:0 0 12px #b89a5c66}}
+@media(prefers-reduced-motion:reduce){#installGuide .apple-symbol{animation:none}}
+#install[hidden],#welcomeInstall[hidden]{display:none!important}
+
+.pwa-info{font-size:12px;line-height:1.45;color:#f3e1b9;margin:6px auto;max-width:420px;}

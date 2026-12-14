@@ -50,4 +50,10 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 
 0.3.11: Reward dialog close handlers and touch-friendly X; singular/plural win labels in German and English.
 
-0.3.12: Seasonal start edition always follows local date; manual selection is session-only and expires on seasonal transition. Existing storage keys retained.
+0.3.13: Seasonal start edition always follows local date; manual selection is session-only and expires on seasonal transition. Existing storage keys retained.
+
+0.3.13: Illustrated bilingual Apple installation assistant; iPhone/iPad detection, Safari guidance, direct native browser prompt where supported. Apple installation remains manual.
+
+0.3.14: Bilingual PWA size information on welcome screen and installation guide. Approx. 6 MB application files, not a maximum device storage guarantee. Cache updated.
+
+0.3.15: Updated bilingual PWA description; removed package size from user-facing text. No separate installation package required; local storage varies. Cache updated.
