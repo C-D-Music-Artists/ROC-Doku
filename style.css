@@ -323,3 +323,18 @@ html.roc-android body #tools{margin:0;flex-wrap:wrap}
 html.roc-android body #tools button{min-height:36px}
 @media (orientation:landscape) and (min-width:700px){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr))}}
 @media (max-width:699px),(orientation:portrait){html.roc-android body #numbers,html.roc-android body #numbers.keypad-two{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 1.0.5 tablet landscape and game over */
+html.roc-tablet-wide body main>header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);grid-template-areas:'brand toolbar settings';width:100%!important;max-width:none!important;align-items:start;gap:4px;padding:3px 6px!important;box-sizing:border-box}
+html.roc-tablet-wide body main>header .brand-lockup{grid-area:brand;position:static!important;display:flex!important;max-width:none;white-space:nowrap;align-items:center;justify-self:start;background:#091421cc;border-radius:5px;padding:2px}
+html.roc-tablet-wide body main>header .brand-lockup strong{font-size:clamp(12px,1.65vw,24px)}
+html.roc-tablet-wide body main>header .brand-lockup span{font-size:10px}
+html.roc-tablet-wide body main>header .toolbar{grid-area:toolbar;width:100%;min-width:0;margin:0!important;max-width:none}
+html.roc-tablet-wide body #topSettings{grid-area:settings;position:static!important;display:block!important;justify-self:end;font-size:12px;padding:5px;min-height:32px}
+html.roc-tablet-wide body .christmas-title{display:none!important}
+html.roc-tablet-wide body .play{--board-size:var(--android-board, min(48vw,460px));margin-inline:auto;left:0!important;gap:3px!important}
+html.roc-tablet-wide body #heartSlots{width:100%;max-width:540px;margin-inline:0;aspect-ratio:5.7}
+html.roc-tablet-wide body #numbers,html.roc-tablet-wide body #numbers.keypad-two{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+html.roc-tablet-wide body #numbers button{height:40px;min-height:40px!important;padding:2px}
+html.roc-tablet-wide body #tools{flex-direction:row;flex-wrap:wrap;gap:3px}
+#gameOver{box-sizing:border-box;width:min(520px,92vw);max-height:90dvh;overflow:auto;background:#091421;color:#f4d98e;border:2px solid #c6a15b;border-radius:16px;padding:clamp(14px,4vw,30px);text-align:center;box-shadow:0 0 35px #000b}
+#gameOver::backdrop{background:#000b}#overTitle{font-size:clamp(28px,6vw,48px);color:#ff8580;margin:0 0 14px}#overStats{font-weight:bold;font-size:1.15rem}#gameOver button{display:block;width:100%;min-height:44px;margin:9px 0;padding:10px;white-space:normal}#overNew{background:#c6a15b;color:#091421;font-weight:bold}
