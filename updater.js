@@ -2,6 +2,8 @@
 // Updates are staged by the browser; activation requires explicit consent.
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+ const VERSION='1.0.3';
+ const newer=(a,b)=>{if(!/^\d+\.\d+\.\d+$/.test(a))return false;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;};
  const backupKey='roc-update-backup-v1';
  const isData=k=>k==='roc-profiles'||k==='roc-active-profile'||/^roc-doku-v01(?::|$)|^roc-doku-stats(?::|$)|^roc-display-/.test(k);
  const de=()=>s.lang==='de';
@@ -10,16 +12,24 @@
  dialog.innerHTML='<h2 id="updateTitle"></h2><p id="updateText"></p><p id="updateError" role="status"></p><button id="updateLater" type="button"></button><button id="updateNow" type="button"></button>';
  document.body.append(dialog);
  const notice=document.createElement('button');notice.id='updateNotice';notice.type='button';notice.hidden=true;document.body.append(notice);
- let reg,requested=false,initialController=navigator.serviceWorker.controller,timeout;
- function labels(){notice.textContent=tr('↻ Update verfügbar','↻ Update available');$('updateTitle').textContent=tr('Eine neue Version ist verfügbar!','A new version is available!');$('updateText').textContent=tr('Du kannst dein Spiel in Ruhe beenden oder es speichern und jetzt aktualisieren.','Finish your game at your own pace, or save it and update now.');$('updateLater').textContent=tr('Später aktualisieren','Update later');$('updateNow').textContent=tr('Spiel speichern und jetzt aktualisieren','Save game and update now');}
- function offer(){if(!reg?.waiting||requested)return;labels();notice.hidden=false;}
- notice.onclick=()=>{labels();$('updateError').textContent='';if(!document.querySelector('dialog[open]'))dialog.showModal();};
+ let reg,requested=false,timeout,online=null,checking=false;
+ function labels(){notice.textContent=tr('↻ Update verfügbar','↻ Update available');$('updateTitle').textContent=tr('Eine neue Version ist verfügbar!','A new version is available!');$('updateText').textContent=VERSION+' → '+online+' · '+tr('Du kannst dein Spiel in Ruhe beenden oder es speichern und jetzt aktualisieren.','Finish your game at your own pace, or save it and update now.');$('updateLater').textContent=tr('Später aktualisieren','Update later');$('updateNow').textContent=tr('Spiel speichern und jetzt aktualisieren','Save game and update now');}
+ function offer(){notice.hidden=!(online&&newer(online,VERSION)&&reg?.waiting&&!requested);if(!notice.hidden)labels();else if(dialog.open&&!requested)dialog.close();}
+ notice.onclick=()=>{if(notice.hidden)return;labels();$('updateError').textContent='';if(!document.querySelector('dialog[open]'))dialog.showModal();};
  $('updateLater').onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{if(requested)e.preventDefault()});
  function backup(){save();const current=JSON.stringify(s);if(localStorage.getItem(key)!==current)throw Error('save failed');const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isData(k))data[k]=localStorage.getItem(k);}const value=JSON.stringify({date:new Date().toISOString(),data});localStorage.setItem(backupKey,value);if(localStorage.getItem(backupKey)!==value)throw Error('backup failed');}
- function fail(){requested=false;clearTimeout(timeout);$('updateNow').disabled=$('updateLater').disabled=false;$('updateError').textContent=tr('Aktualisierung nicht abgeschlossen. Dein Spiel bleibt geöffnet. Bitte erneut versuchen.','Update not completed. Your game stays open. Please try again.');}
- $('updateNow').onclick=()=>{try{backup();if(!reg?.waiting)throw Error('no waiting worker');requested=true;$('updateNow').disabled=$('updateLater').disabled=true;reg.waiting.postMessage({type:'ROC_ACTIVATE'});timeout=setTimeout(fail,20000);}catch(e){fail();}};
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(requested){clearTimeout(timeout);location.reload();}else if(initialController){notice.hidden=true;}initialController=navigator.serviceWorker.controller;});
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;offer();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer();});});const check=()=>{if(!document.hidden){r.update().catch(()=>{});offer();}};document.addEventListener('visibilitychange',check);setInterval(check,300000);check();}).catch(()=>{});
+ function fail(){requested=false;sessionStorage.removeItem('roc-update-target');clearTimeout(timeout);$('updateNow').disabled=$('updateLater').disabled=false;$('updateError').textContent=tr('Aktualisierung nicht abgeschlossen. Dein Spiel bleibt geöffnet. Bitte erneut versuchen.','Update not completed. Your game stays open. Please try again.');}
+ $('updateNow').onclick=()=>{try{if(!online||!newer(online,VERSION)||!reg?.waiting)throw Error('no newer worker');backup();sessionStorage.setItem('roc-update-target',online);$('updateError').textContent=tr('Spielstand gesichert. Update wird installiert …','Game saved. Installing update …');requested=true;$('updateNow').disabled=$('updateLater').disabled=true;reg.waiting.postMessage({type:'ROC_ACTIVATE'});timeout=setTimeout(fail,20000);}catch(e){fail();}};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(requested){clearTimeout(timeout);try{backup();location.reload();}catch(e){fail();}}else check();});
+ const manual=document.createElement('button');manual.type='button';$('manage').after(manual);
+ const status=document.createElement('p');status.setAttribute('role','status');manual.after(status);
+ function manualLabel(){manual.textContent=tr('Nach Updates suchen','Check for updates')+' · '+VERSION;}
+ manualLabel();document.addEventListener('click',manualLabel);
+ async function check(user=false){if(checking||requested||!reg)return;checking=true;try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version');const v=(await r.json()).version;if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v))throw Error('version');online=v;if(newer(v,VERSION))await reg.update();offer();if(user)status.textContent=newer(v,VERSION)?tr('Neue Version: ','New version: ')+v:tr('ROC-Doku ist auf dem neuesten Stand.','ROC-Doku is up to date.');}catch(e){online=null;offer();if(user)status.textContent=tr('Update-Prüfung derzeit nicht möglich.','Unable to check for updates.');}finally{checking=false;}}
+ manual.onclick=()=>check(true);
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer();});});document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});setInterval(()=>{if(!document.hidden)check();},300000);check();}).catch(()=>{status.textContent=tr('Updater nicht verfügbar.','Updater unavailable.');});
+ if(sessionStorage.getItem('roc-update-target')===VERSION){sessionStorage.removeItem('roc-update-target');setTimeout(()=>alert(tr('Aktualisierung erfolgreich: ','Update successful: ')+VERSION),300);}
+ const close=document.createElement('button');close.type='button';close.textContent='✕';close.setAttribute('aria-label','Close / Schließen');close.onclick=()=>{if(!requested)dialog.close();};dialog.prepend(close);
  // Recovery is explicit: never overwrite newer progress automatically.
  const restore=document.createElement('button');restore.type='button';restore.textContent='Update-Backup / Restore backup';$('manage').after(restore);
  restore.onclick=()=>{try{const b=JSON.parse(localStorage.getItem(backupKey)||'null');if(!b?.data){alert(tr('Keine Update-Sicherung vorhanden.','No update backup available.'));return;}if(!confirm(tr('Sicherung vom '+b.date+' wiederherstellen? Neuere Spielstände können überschrieben werden.','Restore backup from '+b.date+'? Newer progress may be overwritten.')))return;for(const [k,v] of Object.entries(b.data))if(isData(k)&&typeof v==='string')localStorage.setItem(k,v);location.reload();}catch(e){alert(tr('Wiederherstellung fehlgeschlagen.','Restore failed.'));}};

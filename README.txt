@@ -71,3 +71,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.1: staged service worker, optional update, local backup and explicit recovery. First migration from legacy worker may require closing all app tabs.
 
 1.0.2: Seven song editions: board-centered artwork, smaller framed covers, equal clearance. Three special editions unchanged.
+
+1.0.3 final: version-aware updater, manual check, larger responsive toolbar and timer.
