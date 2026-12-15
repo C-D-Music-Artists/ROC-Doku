@@ -80,4 +80,6 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 
 1.0.8: per-difficulty hearts from recorded wins, sequential career, saved last played difficulty, easier first four levels, save and exit to menu. No payments.
 
-1.0.9: Championship trophies (bronze/silver/gold, crowned champion), easier puzzles across all levels, Classic error limit 5 from Expert. World Ranking deferred. Existing difficulty IDs and storage retained.
+1.0.10: Championship trophies (bronze/silver/gold, crowned champion), easier puzzles across all levels, Classic error limit 5 from Expert. World Ranking deferred. Existing difficulty IDs and storage retained.
+
+1.0.10: Classic Recovery Break once per game, 15 seconds, +3 errors, offline lyrics from seven published songs, separate recovery statistics, sitemap and SEO metadata. robots.txt belongs at host root, not project directory.
