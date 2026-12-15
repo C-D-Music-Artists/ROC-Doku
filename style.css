@@ -329,3 +329,11 @@ body .settings:not([open]) {display:none!important;}
 html body {overflow-x:hidden;}
 }
 @media (pointer:coarse) and (min-width:700px) {body main>header {grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'brand toolbar settings';gap:8px!important;}}
+/* 1.0.9 Championship */
+#championship[hidden]{display:none!important}
+#heartDialog.championship-dialog{--metal:#e4b65b;box-sizing:border-box;width:min(94vw,560px);max-height:90vh;max-height:90dvh;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#28251f,#090c13 70%);border:2px solid var(--metal);box-shadow:0 0 45px #000b,0 0 24px color-mix(in srgb,var(--metal) 30%,transparent);text-align:center}
+#heartDialog[data-metal=bronze]{--metal:#d99a68}#heartDialog[data-metal=silver]{--metal:#c6d3e2}#heartDialog[data-metal=gold]{--metal:#f4d276}
+#heartDialog.championship-dialog #heartTitle{color:var(--metal);font-size:clamp(1.5rem,5vw,2.4rem);margin:.3em 0;letter-spacing:.04em}
+#championship img{display:block;width:min(64%,220px);max-height:28vh;object-fit:contain;margin:auto;filter:drop-shadow(0 0 14px var(--metal));animation:trophyReveal .65s ease-out both}
+#trophyLabel{display:block;color:var(--metal);font-size:1.15rem;letter-spacing:.05em}#trophyStats{font-size:.9rem;margin:.5em 0}#heartDialog.championship-dialog #nextGame{background:var(--metal);color:#141519;font-weight:bold;min-height:44px}
+@keyframes trophyReveal{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){#championship img{animation:none}}

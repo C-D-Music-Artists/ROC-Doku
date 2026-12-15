@@ -79,3 +79,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.7: tablet landscape header, protected correct number entry, bilingual game over dialog.
 
 1.0.8: per-difficulty hearts from recorded wins, sequential career, saved last played difficulty, easier first four levels, save and exit to menu. No payments.
+
+1.0.9: Championship trophies (bronze/silver/gold, crowned champion), easier puzzles across all levels, Classic error limit 5 from Expert. World Ranking deferred. Existing difficulty IDs and storage retained.
