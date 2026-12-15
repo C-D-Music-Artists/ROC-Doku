@@ -83,3 +83,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.10: Championship trophies (bronze/silver/gold, crowned champion), easier puzzles across all levels, Classic error limit 5 from Expert. World Ranking deferred. Existing difficulty IDs and storage retained.
 
 1.0.10: Classic Recovery Break once per game, 15 seconds, +3 errors, offline lyrics from seven published songs, separate recovery statistics, sitemap and SEO metadata. robots.txt belongs at host root, not project directory.
+
+1.0.11 – Academy & Trophy Room: 10 lessons, independent practice board, per-profile academy completion stored in existing game record, derived trophy status (10/20/30 hearts for Expert/Master/ROC Legend, 210 total for Champion). Existing storage keys and update backup retained. World Ranking deferred. Browser/device testing pending.
