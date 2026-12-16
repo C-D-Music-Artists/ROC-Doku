@@ -88,4 +88,6 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 
 1.0.12 – Update Confirmation: replaces the native success alert with a bilingual black/gold modal, dynamic version, close and continue buttons. Existing backup and game storage unchanged.
 
-1.0.13 – Layout & Footer Fix: hides the game legal footer while the welcome screen is visible; restores it when play starts. Legal links in welcome and settings remain unchanged.
+1.0.14 – Layout & Footer Fix: hides the game legal footer while the welcome screen is visible; restores it when play starts. Legal links in welcome and settings remain unchanged.
+
+1.0.14 Smart Installer: detected device/browser, native install when offered, manual fallback, standalone/session install detection. Player storage unchanged.
