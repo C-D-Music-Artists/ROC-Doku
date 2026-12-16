@@ -354,3 +354,6 @@ html body {overflow-x:hidden;}
 #updateSuccess .update-success-message{font-size:clamp(17px,4vw,21px);font-weight:bold;line-height:1.4;margin:12px 0}
 #updateSuccess .update-success-detail{font-size:15px;line-height:1.5;margin:12px 0 20px}
 #updateSuccess .update-success-ok{width:100%;padding:14px 10px;background:#d4af37;color:#101319;border:1px solid #f4d98e;border-radius:10px;font-weight:bold;white-space:normal;cursor:pointer}
+
+/* 1.0.13: avoid duplicate legal links on the welcome screen */
+.game-legal[hidden]{display:none!important}
