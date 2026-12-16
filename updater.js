@@ -2,7 +2,7 @@
 // Updates are staged by the browser; activation requires explicit consent.
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
- const VERSION='1.0.11';
+ const VERSION='1.0.12';
  const newer=(a,b)=>{if(!/^\d+\.\d+\.\d+$/.test(a))return false;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;};
  const backupKey='roc-update-backup-v1';
  const isData=k=>k==='roc-profiles'||k==='roc-active-profile'||/^roc-doku-v01(?::|$)|^roc-doku-stats(?::|$)|^roc-display-/.test(k);
@@ -28,7 +28,19 @@
  async function check(user=false){if(checking||requested||!reg)return;checking=true;try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('version');const v=(await r.json()).version;if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v))throw Error('version');online=v;if(newer(v,VERSION))await reg.update();offer();if(user)status.textContent=newer(v,VERSION)?tr('Neue Version: ','New version: ')+v:tr('ROC-Doku ist auf dem neuesten Stand.','ROC-Doku is up to date.');}catch(e){online=null;offer();if(user)status.textContent=tr('Update-Prüfung derzeit nicht möglich.','Unable to check for updates.');}finally{checking=false;}}
  manual.onclick=()=>check(true);
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{reg=r;r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer();});});window.addEventListener('pageshow',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});setInterval(()=>{if(!document.hidden)check();},300000);check();}).catch(()=>{status.textContent=tr('Updater nicht verfügbar.','Updater unavailable.');});
- if(sessionStorage.getItem('roc-update-target')===VERSION){sessionStorage.removeItem('roc-update-target');setTimeout(()=>alert(tr('Aktualisierung erfolgreich: ','Update successful: ')+VERSION),300);}
+ if(sessionStorage.getItem('roc-update-target')===VERSION){
+  const success=document.createElement('dialog');success.id='updateSuccess';success.setAttribute('aria-labelledby','updateSuccessTitle');
+  success.innerHTML='<button class="update-success-close" type="button">✕</button><div class="update-success-brand">★ ROC-Doku ★</div><div class="update-success-tagline">Rock Your Brain.</div><div class="update-success-check" aria-hidden="true">✓</div><h2 id="updateSuccessTitle"></h2><p class="update-success-message"></p><p class="update-success-detail"></p><button class="update-success-ok" type="button" autofocus></button>';
+  document.body.append(success);
+  const closeSuccess=()=>success.close();
+  const x=success.querySelector('.update-success-close');x.setAttribute('aria-label',tr('Schließen','Close'));x.onclick=closeSuccess;
+  success.querySelector('h2').textContent=tr('Update erfolgreich!','Update successful!');
+  success.querySelector('.update-success-message').textContent=tr('Neue Version ROC-Doku '+VERSION+' ist installiert.','New version ROC-Doku '+VERSION+' is installed.');
+  success.querySelector('.update-success-detail').textContent=tr('Deine bisherigen Spielerfolge bleiben erhalten.','Your existing achievements are preserved.');
+  const ok=success.querySelector('.update-success-ok');ok.textContent=tr('OK – WEITER SPIELEN','OK – KEEP PLAYING');ok.onclick=closeSuccess;
+  success.addEventListener('close',()=>success.remove(),{once:true});
+  setTimeout(()=>{success.showModal();sessionStorage.removeItem('roc-update-target');},300);
+ }
  const close=document.createElement('button');close.type='button';close.textContent='✕';close.setAttribute('aria-label','Close / Schließen');close.onclick=()=>{if(!requested)dialog.close();};dialog.prepend(close);
  // Recovery is explicit: never overwrite newer progress automatically.
  const restore=document.createElement('button');restore.type='button';restore.textContent='Update-Backup / Restore backup';$('manage').after(restore);

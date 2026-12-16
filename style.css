@@ -342,3 +342,15 @@ html body {overflow-x:hidden;}
 
 /* Academy and Trophy Room */
 .academy-nav{display:grid;gap:8px;margin:12px 0}.academy-nav button{width:100%;border:1px solid #c5a14b;color:#f2d48a;background:#17191f}.academy-panel{box-sizing:border-box;width:min(94vw,620px);max-height:88dvh;overflow:auto;background:#11141b;color:#f4f0e5;border:1px solid #c5a14b;border-radius:16px;padding:clamp(12px,3vw,26px);text-align:center}.academy-panel h2,.academy-panel h3{color:#e6c46c}.academy-panel button,.academy-panel select{margin:4px;max-width:100%;white-space:normal}.academy-panel::backdrop{background:#000b}#academyGrid{display:grid;gap:2px;max-width:400px;margin:10px auto}#academyGrid span,#academyGrid button{min-width:0;margin:0;padding:4px;aspect-ratio:1;border:1px solid #777;background:#252934;color:#fff;font-size:clamp(12px,3vw,20px)}#academyGrid button.chosen{background:#806323}#academyGrid button:disabled{opacity:1;color:#e5c46e}#academyAnswers{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}#academyAnswers button{min-width:38px;min-height:40px}.trophy-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trophy-tiles img,#roomChampion{display:block;width:min(100%,100px);height:100px;object-fit:contain;margin:auto}.academy-panel .locked{filter:grayscale(1);opacity:.28}#trophyGrid section{border-bottom:1px solid #66552f;padding-bottom:8px}#roomCount{font-size:1.5rem;color:#e6c46c}
+
+/* 1.0.12 Update confirmation */
+#updateSuccess{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(460px,92vw);max-height:88dvh;overflow:auto;background:#101319;color:#f5e8cc;border:1px solid #d4af37;border-radius:18px;padding:38px 24px 24px;text-align:center;box-shadow:0 12px 55px #000b;font-family:inherit}
+#updateSuccess::backdrop{background:#000b}
+#updateSuccess .update-success-close{position:absolute;top:8px;right:10px;width:36px;height:36px;padding:0;background:transparent;color:#d4af37;border:0;font-size:22px;cursor:pointer}
+#updateSuccess .update-success-brand{font-size:clamp(23px,5vw,32px);font-weight:bold;color:#d4af37}
+#updateSuccess .update-success-tagline{font-style:italic;padding-bottom:16px;border-bottom:1px solid #806632}
+#updateSuccess .update-success-check{margin:18px auto 8px;width:54px;height:54px;border:3px solid #70d69a;border-radius:50%;display:grid;place-items:center;color:#70d69a;font-size:34px}
+#updateSuccess h2{color:#d4af37;font-size:24px;margin:12px 0}
+#updateSuccess .update-success-message{font-size:clamp(17px,4vw,21px);font-weight:bold;line-height:1.4;margin:12px 0}
+#updateSuccess .update-success-detail{font-size:15px;line-height:1.5;margin:12px 0 20px}
+#updateSuccess .update-success-ok{width:100%;padding:14px 10px;background:#d4af37;color:#101319;border:1px solid #f4d98e;border-radius:10px;font-weight:bold;white-space:normal;cursor:pointer}

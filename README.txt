@@ -85,3 +85,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.10: Classic Recovery Break once per game, 15 seconds, +3 errors, offline lyrics from seven published songs, separate recovery statistics, sitemap and SEO metadata. robots.txt belongs at host root, not project directory.
 
 1.0.11 – Academy & Trophy Room: 10 lessons, independent practice board, per-profile academy completion stored in existing game record, derived trophy status (10/20/30 hearts for Expert/Master/ROC Legend, 210 total for Champion). Existing storage keys and update backup retained. World Ranking deferred. Browser/device testing pending.
+
+1.0.12 – Update Confirmation: replaces the native success alert with a bilingual black/gold modal, dynamic version, close and continue buttons. Existing backup and game storage unchanged.
