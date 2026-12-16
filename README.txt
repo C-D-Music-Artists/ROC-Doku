@@ -93,3 +93,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.14 Smart Installer: detected device/browser, native install when offered, manual fallback, standalone/session install detection. Player storage unchanged.
 
 1.0.15 – Smart Recovery: JSON export/import, guided reinstall, online cache repair. No automatic uninstall.
+
+1.0.16 – Smart Reinstall Wizard: four user-confirmed steps, timestamped backup filenames, native installation and Windows shortcut guidance. Browser controls installation and pinning.
