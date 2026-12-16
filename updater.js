@@ -2,7 +2,7 @@
 // Updates are staged by the browser; activation requires explicit consent.
 (()=>{
  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
- const VERSION='1.0.14';
+ const VERSION='1.0.15';
  const newer=(a,b)=>{if(!/^\d+\.\d+\.\d+$/.test(a))return false;const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;};
  const backupKey='roc-update-backup-v1';
  const isData=k=>k==='roc-profiles'||k==='roc-active-profile'||/^roc-doku-v01(?::|$)|^roc-doku-stats(?::|$)|^roc-display-/.test(k);
@@ -21,7 +21,7 @@
  function fail(){requested=false;sessionStorage.removeItem('roc-update-target');clearTimeout(timeout);$('updateNow').disabled=$('updateLater').disabled=false;$('updateError').textContent=tr('Aktualisierung nicht abgeschlossen. Dein Spiel bleibt geöffnet. Bitte erneut versuchen.','Update not completed. Your game stays open. Please try again.');}
  $('updateNow').onclick=()=>{try{if(!online||!newer(online,VERSION)||!reg?.waiting)throw Error('no newer worker');backup();sessionStorage.setItem('roc-update-target',online);$('updateError').textContent=tr('Spielstand gesichert. Update wird installiert …','Game saved. Installing update …');requested=true;$('updateNow').disabled=$('updateLater').disabled=true;reg.waiting.postMessage({type:'ROC_ACTIVATE'});timeout=setTimeout(fail,20000);}catch(e){fail();}};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(requested){clearTimeout(timeout);try{backup();location.reload();}catch(e){fail();}}else check();});
- const manual=document.createElement('button');manual.type='button';$('manage').after(manual);
+ const manual=document.createElement('button');manual.type='button';manual.dataset.rocUpdate='1';$('manage').after(manual);
  const status=document.createElement('p');status.setAttribute('role','status');manual.after(status);
  function manualLabel(){manual.textContent=tr('Nach Updates suchen','Check for updates')+' · '+VERSION;}
  manualLabel();document.addEventListener('click',manualLabel);
