@@ -363,3 +363,13 @@ html body {overflow-x:hidden;}
 #recoveryDialog{background:#0c1721;color:#f5e5bb;border:1px solid #b69238;border-radius:18px;padding:24px;width:min(540px,90vw);max-height:85vh;overflow:auto}#recoveryDialog button{display:block;width:100%;margin:10px 0;padding:12px}#recoveryDialog h2{color:#e5c779}#recStatus{white-space:pre-wrap}
 
 #reinstallWizard{background:#0c1721;color:#f5e5bb;border:1px solid #b69238;border-radius:18px;padding:24px;width:min(560px,90vw);max-height:85vh;overflow:auto}#reinstallWizard h2,#reinstallWizard h3{color:#e5c779}#reinstallWizard button{display:block;width:100%;margin:10px 0;padding:12px}#reinstallWizard button[hidden]{display:none}#reinstallWizard #wizX,#recoveryDialog #recX{width:auto;margin:0 0 0 auto;color:#e5c779}#wizProgress{color:#e5c779;font-weight:bold}#wizNext{border:1px solid #d4af37}#reinstallWizard::backdrop{background:#0009}
+
+/* 1.0.17: interactive guitar-neck trophy access */
+#hearts{cursor:pointer;touch-action:manipulation} #heartCount::after{content:"  🏆";color:#e5c779} @media(hover:hover){#hearts:hover #heartSlots{filter:drop-shadow(0 0 7px #d4af37)}} #hearts:focus-visible{outline:2px solid #d4af37;outline-offset:3px} #trophyRoom{position:fixed;text-align:center;padding:24px;border-radius:20px} #trophyRoom h2{color:#d4af37;padding-inline:30px} #roomX{position:absolute;top:8px;right:8px;width:44px;height:44px;color:#d4af37;background:transparent;border:0;font-size:24px} #trophyRoom .room-tagline{font-style:italic;color:#eee3c7} #roomClose{width:100%;min-height:44px;background:#d4af37;color:#111;font-weight:bold;margin-top:12px}
+
+/* Smart Exit: shared header controls */
+body main>header .header-actions{grid-area:settings;display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-shrink:0;justify-self:end}
+body main>header .header-actions #topSettings{position:static!important;display:block!important;min-width:0;margin:0!important}
+#topExit{flex:0 0 44px;width:44px;min-height:44px;padding:0;font-size:28px;line-height:1;color:#e5c779;background:#12151b;border:1px solid #a68a49;border-radius:8px;touch-action:manipulation}
+#topExit:hover,#topExit:focus-visible{background:#40351e;outline:2px solid #e5c779;outline-offset:2px}
+@media(max-width:380px){body main>header .header-actions #topSettings{font-size:10px;padding:3px}body main>header .brand-lockup strong{font-size:16px}}

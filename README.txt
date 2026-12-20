@@ -95,3 +95,7 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.15 – Smart Recovery: JSON export/import, guided reinstall, online cache repair. No automatic uninstall.
 
 1.0.16 – Smart Reinstall Wizard: four user-confirmed steps, timestamped backup filenames, native installation and Windows shortcut guidance. Browser controls installation and pinning.
+
+1.0.17 – Interactive Trophy Access (20.12.2026): guitar-neck button opens Trophy Room; timer uses existing modal guard; gold close and return button. Existing data keys unchanged.
+
+1.0.18 – Smart Exit (20.12.2026): gold header X shares existing exit confirmation; verifies local save before returning to menu; untouched unfinished puzzle remains resumable. No OS app closing.
