@@ -1,0 +1,1 @@
+App-ID, start_url und scope sind explizite, getrennte Pfade. Cache-Lesezugriffe nur im eigenen Cache. Keine Änderung der LocalStorage-Schlüssel. Alte kollidierende Installation kann eine erneute Installation erfordern; keine Browserdaten löschen. Erst beide Updates veröffentlichen. Browserprüfung auf realen Geräten erforderlich.

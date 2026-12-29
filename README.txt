@@ -40,62 +40,6 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 
 0.3.5: Optional local profile creation and switching directly on the bilingual welcome screen. Guest remains default. Upload extracted contents to repository root, not the ZIP. GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
 
-0.3.7: Floating bilingual heart-level tooltip on mouse hover, keyboard focus or touch. No board layout changes. Existing local storage keys retained.
+0.3.8: Floating bilingual heart-level tooltip on mouse hover, keyboard focus or touch. No board layout changes. Existing local storage keys retained.
 
-0.3.8: New ROC gold Sudoku app icons, browser favicons, Apple touch icon and Android maskable icon. Cache updated; game logic unchanged.
-
-0.3.9: Seven vector cover frames, centered enlarged desktop artwork, bilingual welcome installation button.
-
-0.3.10: Bilingual device-specific installation modal with native install button when available; existing gameplay and artwork unchanged.
-
-0.3.11: Reward dialog close handlers and touch-friendly X; singular/plural win labels in German and English.
-
-0.3.13: Seasonal start edition always follows local date; manual selection is session-only and expires on seasonal transition. Existing storage keys retained.
-
-0.3.13: Illustrated bilingual Apple installation assistant; iPhone/iPad detection, Safari guidance, direct native browser prompt where supported. Apple installation remains manual.
-
-0.3.14: Bilingual PWA size information on welcome screen and installation guide. Approx. 6 MB application files, not a maximum device storage guarantee. Cache updated.
-
-0.3.15: Updated bilingual PWA description; removed package size from user-facing text. No separate installation package required; local storage varies. Cache updated.
-
-0.4.1: Universal Installation Manager. Bilingual Safari and Chrome iOS guides, browser ordering, detectable OS version, default-browser and local progress notices.
-
-0.4.1: Equal-width keypad buttons, board-width responsive 10/5 columns, eraser icon.
-
-0.4.2: adaptive desktop header, enlarged guitar, compact keypad, persistent display options and eraser icon.
-
-0.4.3: edition label above board, outer-margin branding, larger hearts, single pending error and duplicate-input protection.
-
-1.0.0 Official Release: bilingual stage and game level congratulations, next-level Classic error limit, persistent pending reward until dismissal, final champion celebration.
-
-1.0.1: staged service worker, optional update, local backup and explicit recovery. First migration from legacy worker may require closing all app tabs.
-
-1.0.2: Seven song editions: board-centered artwork, smaller framed covers, equal clearance. Three special editions unchanged.
-
-1.0.4 final: version-aware updater, manual check, larger responsive toolbar and timer.
-
-1.0.4: Android viewport fitting, persistent build label, startup/pageshow version check, network-only version metadata. Existing storage keys retained. Old ROC-Doku caches removed on worker activation, not browser storage. Device and legacy migration tests pending.
-
-1.0.7: tablet landscape header, protected correct number entry, bilingual game over dialog.
-
-1.0.8: per-difficulty hearts from recorded wins, sequential career, saved last played difficulty, easier first four levels, save and exit to menu. No payments.
-
-1.0.10: Championship trophies (bronze/silver/gold, crowned champion), easier puzzles across all levels, Classic error limit 5 from Expert. World Ranking deferred. Existing difficulty IDs and storage retained.
-
-1.0.10: Classic Recovery Break once per game, 15 seconds, +3 errors, offline lyrics from seven published songs, separate recovery statistics, sitemap and SEO metadata. robots.txt belongs at host root, not project directory.
-
-1.0.11 – Academy & Trophy Room: 10 lessons, independent practice board, per-profile academy completion stored in existing game record, derived trophy status (10/20/30 hearts for Expert/Master/ROC Legend, 210 total for Champion). Existing storage keys and update backup retained. World Ranking deferred. Browser/device testing pending.
-
-1.0.12 – Update Confirmation: replaces the native success alert with a bilingual black/gold modal, dynamic version, close and continue buttons. Existing backup and game storage unchanged.
-
-1.0.14 – Layout & Footer Fix: hides the game legal footer while the welcome screen is visible; restores it when play starts. Legal links in welcome and settings remain unchanged.
-
-1.0.14 Smart Installer: detected device/browser, native install when offered, manual fallback, standalone/session install detection. Player storage unchanged.
-
-1.0.15 – Smart Recovery: JSON export/import, guided reinstall, online cache repair. No automatic uninstall.
-
-1.0.16 – Smart Reinstall Wizard: four user-confirmed steps, timestamped backup filenames, native installation and Windows shortcut guidance. Browser controls installation and pinning.
-
-1.0.17 – Interactive Trophy Access (20.12.2026): guitar-neck button opens Trophy Room; timer uses existing modal guard; gold close and return button. Existing data keys unchanged.
-
-1.0.18 – Smart Exit (20.12.2026): gold header X shares existing exit confirmation; verifies local save before returning to menu; untouched unfinished puzzle remains resumable. No OS app closing.
+0.3.9: Smart Update und lokale Datensicherung; siehe UPDATE-0.3.9.txt.
