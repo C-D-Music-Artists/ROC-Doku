@@ -1,0 +1,102 @@
+ROC-DOKU 1.0.22 – EINHEITLICHE PWA
+Stand: 29.12.2026
+==================================================
+EIN Paket für PC, Mac, iPhone, iPad und Android.
+Grundlage: 1.0.21 (Jugendschutz) / Spielumfang 1.0.19.
+Zusätzlich: Sicherungs- und Aktualisierungskompatibilität mit 0.3.9.
+
+WICHTIG: Vor der Veröffentlichung Zustand des öffentlichen
+GitHub-Repositories und lokale Spielstände sichern. NICHT
+die Website-/Browserdaten löschen oder die installierte App
+deinstallieren, um ein Update zu erzwingen.
+
+1. Vor dem Update auf jedem Gerät mit wichtigen Spielständen:
+   - Einstellungen & Statistik öffnen.
+   - Falls vorhanden: Smart Recovery > Spielerdaten exportieren
+     (1.0.x) bzw. Spielstände exportieren (0.3.9).
+   - JSON-Sicherung prüfen und privat aufbewahren.
+   - Aktuellen Spielstand speichern bzw. App-Menü öffnen.
+   Getrennte Browser-/PWA-Speicher (z.B. Safari/iOS) haben
+   eigene Daten und brauchen jeweils ihre eigene Sicherung.
+
+2. Repository C-D-Music-Artists/ROC-Doku auf GitHub öffnen:
+   https://github.com/c-d-music-artists/ROC-Doku
+   Unter Settings > Pages den tatsächlich veröffentlichten
+   Branch und Ordner prüfen. Die bestehende Pages-Konfiguration
+   nicht unnötig ändern.
+
+3. ZIP entpacken. Den INHALT des Pakets (einschließlich assets/
+   mit Unterordnern und .nojekyll) in den veröffentlichten
+   Ordner hochladen. Bestehende gleichnamige Dateien ersetzen.
+   Nicht den ZIP-Container selbst veröffentlichen!
+   Alle Dateien als einen zusammengehörigen Commit hochladen.
+   Wenn GitHub einen Pull Request verlangt: diesen prüfen und
+   zusammenführen. .nojekyll muss als Datei vorhanden sein.
+   Wichtig: Keine alten index.html, app.js, sw.js oder
+   version.json mit der neuen Version mischen. Die neue
+   index.html lädt keine alten smart-update.js oder
+   data-protection.js mehr. Evtl. noch im Repository vorhandene
+   unreferenzierte alte Dateien nicht wieder einbinden.
+   Keine Tokens oder Spielerdaten-Backups hochladen.
+
+4. Unter Actions die erfolgreiche Pages-Bereitstellung prüfen.
+   Alle Geräte verwenden denselben Link:
+   https://c-d-music-artists.github.io/ROC-Doku/
+   Versionsdatei:
+   https://c-d-music-artists.github.io/ROC-Doku/version.json
+   Dort muss {"version":"1.0.22"} stehen. Wenn die alte Version
+   erscheint, erst die Bereitstellung prüfen; nicht neu
+   installieren und keine lokalen Daten löschen.
+
+5. Auf dem jeweiligen Gerät Einstellungen & Statistik:
+   "Nach Updates suchen" wählen. Update-Hinweis öffnen und
+   "Spiel speichern und jetzt aktualisieren" bestätigen
+   bzw. aus 0.3.9 "Jetzt aktualisieren" verwenden.
+   Eventuell alle ROC-Doku-Fenster und Tabs schließen und
+   erneut öffnen, wenn ein älterer Worker noch aktiv ist.
+   Den Aktualisierungshinweis ggf. nochmals manuell prüfen.
+   Nach dem Neustart muss v1.0.22 angezeigt werden.
+   Spielstände, Profile, Herzen, Academy, Trophy Room
+   sowie den Smart Recovery-Export prüfen.
+   Wenn Daten fehlen: nicht weiterspielen oder Daten löschen.
+   Zuerst bisheriges Profil und getrennten App-Speicher prüfen.
+
+6. Datenschutz VOR Freigabe prüfen:
+   Integriert ist ausschließlich roc-tracker-basis16.js für
+   Site-Key roc-doku. Der Tracker ist optional, erst nach
+   bestätigtem Alter 16+ und freiwilliger Zustimmung. Kein
+   Tracking unter 16 oder bei Ablehnung; keine Länder- oder
+   Sitzungsmessung. Altersangabe ist Selbstauskunft.
+   Die verlinkten DE-/EN-Hinweise müssen die tatsächliche
+   Verarbeitung abdecken. Im ROC Analyser muss die Basiszählung
+   für roc-doku aktiviert sein. Keine alten Tracker hinzufügen.
+   In einem separaten Testprofil Unter-16, Ablehnung, Zustimmung
+   und Widerruf prüfen; anschließend Messwerte prüfen.
+   Mobile QR-Übertragung erfolgt weiterhin im ROC Analyser.
+
+UPDATE-SICHERHEIT
+Die Version 1.0.22 übernimmt vorhandene Speicher-Schlüssel.
+Automatisch ergänzt werden nur fehlende Schlüssel aus einem
+ausstehenden Update; neuere bestehende Werte bleiben erhalten.
+Der Service Worker versteht die Aktivierung von 0.3.9 und 1.0.x.
+56 lokal bereitgestellte URLs werden anhand von SHA-256 geprüft.
+Bei unvollständiger Bereitstellung wird das neue Worker-Install
+nicht erfolgreich abgeschlossen, die alte funktionsfähige
+Version bleibt aktiv. Änderungen an HTML, CSS, JS oder Assets
+nach der Paket-Erstellung erfordern die Neuberechnung der
+Hashes im Service Worker. Nicht einfach per Einzeldatei patchen.
+Die App-ID ist /ROC-Doku/; Cache-Bereinigung betrifft nur
+numerierte ROC-Doku-Caches, nicht die C.D.-Musikseite.
+Nach erfolgreicher Bereitstellung kann der neue Updater bei
+künftigen Releases auch die Versionskennung eines wartenden
+Workers prüfen (ROC_VERSION muss in Folgeversionen bleiben).
+
+TESTSTATUS
+PASS: JavaScript-Syntax; HTML-Scriptreferenzen und eindeutige
+IDs; 56 Cache-URLs samt Hashes; Ablehnung alter Metadaten und
+gemischter Dateien; beide alten Aktivierungsprotokolle;
+simulierte Migration 0.3.9/1.0.x inkl. Sicherung, fehlenden
+Schlüsseln, Erhalt vorhandener Werte und anderer App-Daten.
+Noch ausstehend: End-to-End-Browsertest auf realen Geräten,
+insbesondere bestehende iOS-PWA 1.0.18; Live-GitHub-Deployment
+und Prüfung der tatsächlichen Datenschutzerklärung.

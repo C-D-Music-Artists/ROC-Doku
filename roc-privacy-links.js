@@ -1,0 +1,2 @@
+/* Local links for ROC-Doku's welcome and game views, no new measurement. */
+(()=>{const links=[...document.querySelectorAll('.roc-privacy-open')];const update=()=>{const en=!/^de/i.test(document.documentElement.lang);for(const l of links){l.textContent=en?'Privacy settings':'Datenschutz-Einstellungen';l.hidden=typeof window.ROCAnalytics?.settings!=='function';}};for(const l of links)l.addEventListener('click',()=>window.ROCAnalytics?.settings?.());new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();})();

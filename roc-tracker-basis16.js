@@ -1,4 +1,4 @@
-/* ROC Analytics Basis 16+ · 0.6.4 | Only consented daily page counts.
+/* ROC Analytics Basis 16+ · 0.6.3 | Only consented daily page counts.
    Never collects a browser/session ID, country, URL, load time, error or age value.
    Self-declaration is not age verification. Legal review before enabling. */
 (()=>{
@@ -42,8 +42,7 @@ function allowed(){
  return !!policy&&valid(record,'allow',ALLOW_TTL)&&!valid(read('localStorage'),'necessary',DENY_TTL);
 }
 function sendOnce(){
- if(sent||!allowed())return;
- if(navigator.onLine===false){sent=true;return}
+ if(sent||!allowed()||navigator.onLine===false)return;
  // One attempted count per document, no retry, no offline queue, no event stream.
  sent=true;
  fetch(endpoint.href,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({kind:'page',consent:true}),keepalive:true}).catch(()=>{});
