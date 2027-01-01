@@ -1,4 +1,4 @@
-/* ROC Analytics Basis 16+ · 0.6.3 | Only consented daily page counts.
+/* ROC Analytics Basis 16+ · 0.6.4 | Only consented daily page counts.
    Never collects a browser/session ID, country, URL, load time, error or age value.
    Self-declaration is not age verification. Legal review before enabling. */
 (()=>{
@@ -16,7 +16,7 @@ try{
 const mount=document.getElementById(ds.consentTarget);
 if(!mount)return;
 const key='roc-privacy:'+site,version=(ds.privacyVersion||'1').slice(0,40)+'|basis16|1';
-const DENY_TTL=180*86400000,ALLOW_TTL=12*3600000;
+const DENY_TTL=180*86400000,ALLOW_TTL=DENY_TTL;
 const languageMode=['de','en'].includes(ds.privacyLang)?ds.privacyLang:'auto';
 const language=()=>languageMode==='auto'?(/^de(?:[-_]|$)/i.test(document.documentElement.lang||navigator.language||'')?'de':'en'):languageMode;
 function policyFor(l){
@@ -26,7 +26,7 @@ function valid(r,choice,ttl){
  return !!r&&r.choice===choice&&r.version===version&&Number.isFinite(r.time)&&Date.now()>=r.time&&Date.now()-r.time<ttl;
 }
 function read(storage){try{return JSON.parse(window[storage].getItem(key)||'null')}catch{return null}}
-function write(storage,r){try{window[storage].setItem(key,JSON.stringify(r));return true}catch{return false}}
+function write(storage,r){try{const raw=JSON.stringify(r);window[storage].setItem(key,raw);return window[storage].getItem(key)===raw}catch{return false}}
 function remove(storage){try{window[storage].removeItem(key)}catch{}}
 // Discard an older extended grant; keep unexpired older refusals, without renewing them.
 const old=read('localStorage');
@@ -36,10 +36,11 @@ if(old&&typeof old.version==='string'&&/\|0\.6\|[01]{3}$/.test(old.version)){
  }else remove('localStorage');
 }
 try{window.sessionStorage.removeItem('roc-analytics-session:'+site)}catch{}
-let record=valid(read('localStorage'),'necessary',DENY_TTL)?read('localStorage'):valid(read('sessionStorage'),'allow',ALLOW_TTL)?read('sessionStorage'):null;
+let record=valid(read('localStorage'),'necessary',DENY_TTL)?read('localStorage'):valid(read('localStorage'),'allow',ALLOW_TTL)?read('localStorage'):null;
+remove('sessionStorage');
 let lang=language(),policy=policyFor(lang),sent=false;
 function allowed(){
- return !!policy&&valid(record,'allow',ALLOW_TTL)&&!valid(read('localStorage'),'necessary',DENY_TTL);
+ return !!policy&&valid(record,'allow',ALLOW_TTL)&&valid(read('localStorage'),'allow',ALLOW_TTL);
 }
 function sendOnce(){
  if(sent||!allowed()||navigator.onLine===false)return;
@@ -49,40 +50,40 @@ function sendOnce(){
 }
 function deny(){
  record={choice:'necessary',version,time:Date.now()};
- remove('sessionStorage');write('localStorage',record);
+ remove('sessionStorage');if(!write('localStorage',record))remove('localStorage');
 }
 function approve(){
  if(!policy||!ageYes.checked)return;
- // Only affirmative consent in this tab, not a persistent grant on a shared device.
- remove('localStorage');
- if(valid(read('localStorage'),'necessary',DENY_TTL)){deny();apply();return}
+ // Fresh affirmative consent; never extend a legacy session grant.
  record={choice:'allow',version,time:Date.now()};
- write('sessionStorage',record);apply();
+ remove('sessionStorage');
+ if(!write('localStorage',record)){record=null;labels();apply(true);status.textContent=all[lang].storageError;return}
+ apply();
 }
 const all={
  de:{
- title:'Datenschutz',region:'Datenschutz-Einstellungen',
- intro:'Wir möchten wissen, wie oft diese Seite geöffnet wird. Das hilft uns, die Anwendung weiterzuentwickeln.',
+ storageError:'Speichern nicht möglich. Statistik bleibt aus.',title:'Datenschutz',region:'Datenschutz-Einstellungen',
+ intro:'Freiwillige Aufrufzählung hilft uns, ROC-Doku zu verbessern. Spielen bleibt immer möglich.',
  necessary:'Notwendige Funktionen',necessaryDesc:'Spielen, Lernen, lokale Einstellungen und Spielstände wie bisher.',active:'Immer verfügbar',
  optional:'Optionale Aufrufzählung',optionalDesc:'Nur die Anzahl der Seitenaufrufe pro Tag. Keine Besucherkennung, kein Zugriffsland, keine Sitzungen, keine Spiel- oder Lerndaten.',voluntary:'Freiwillig',
  age:'Bist du mindestens 16 Jahre alt?',ageYes:'Ja, ich bin mindestens 16 Jahre alt.',ageNo:'Nein, ich bin jünger als 16 Jahre.',
- ageNote:'Wenn du jünger bist oder keine Statistik möchtest, wähle „Nur notwendige“. Du kannst alles weiterhin nutzen. Auf einem gemeinsam mit Kindern genutzten Gerät wähle bitte ebenfalls „Nur notwendige“.',
+ ageNote:'Unter 16 oder gemeinsam mit Kindern genutztes Gerät: bitte „Nur notwendige“ wählen.',
  allow:'Statistik erlauben',deny:'Nur notwendige',settings:'Datenschutz-Einstellungen',
- stored:'Erlaubnis nur für diesen Tab, bis zu 12 Stunden. Ablehnung bis zu 180 Tage. Du kannst jederzeit widerrufen. ',
+ stored:'Deine Wahl gilt auf diesem Gerät bis zu 180 Tage. Jederzeit änderbar. ',
  policy:'Datenschutzhinweise',missing:'Datenschutzhinweise fehlen. Statistik kann nicht aktiviert werden.',
- allowed:'Aufrufzählung für diesen Tab erlaubt.',denied:'Nur notwendige Funktionen gewählt.',ask:'Die Statistik ist ausgeschaltet, bis du sie ausdrücklich erlaubst.'
+ allowed:'Aufrufzählung erlaubt.',denied:'Nur notwendige Funktionen gewählt.',ask:'Die Statistik ist ausgeschaltet, bis du sie ausdrücklich erlaubst.'
  },
  en:{
- title:'Privacy',region:'Privacy settings',
- intro:'We would like to know how often this page is opened. This helps us improve the application.',
+ storageError:'Unable to save. Analytics stays off.',title:'Privacy',region:'Privacy settings',
+ intro:'Optional page counts help improve ROC-Doku. You can always play.',
  necessary:'Necessary functions',necessaryDesc:'Play, learn and use local settings and game progress as before.',active:'Always available',
  optional:'Optional page-view counting',optionalDesc:'Only the number of page views per day. No visitor identifier, country, sessions, game or learning data.',voluntary:'Optional',
  age:'Are you at least 16 years old?',ageYes:'Yes, I am at least 16 years old.',ageNo:'No, I am younger than 16.',
- ageNote:'If you are younger or do not want analytics, choose “Necessary only”. You can still use everything. On a device shared with children, please also choose “Necessary only”.',
+ ageNote:'Under 16 or sharing this device with children? Choose “Necessary only”.',
  allow:'Allow analytics',deny:'Necessary only',settings:'Privacy settings',
- stored:'Permission applies only to this tab, for up to 12 hours. Refusal is saved for up to 180 days. Withdraw at any time. ',
+ stored:'Your choice is saved on this device for up to 180 days. Change it at any time. ',
  policy:'Privacy notice',missing:'The privacy notice is missing. Analytics cannot be enabled.',
- allowed:'Page-view counting allowed for this tab.',denied:'Necessary functions only.',ask:'Analytics is off until you explicitly allow it.'
+ allowed:'Page-view counting allowed.',denied:'Necessary functions only.',ask:'Analytics is off until you explicitly allow it.'
  }
 };
 const host=document.createElement('div');mount.append(host);
@@ -117,7 +118,7 @@ const actions=el('div','actions'),yes=el('button'),no=el('button'),launcher=el('
 yes.type=no.type=launcher.type='button';actions.append(yes,no);
 const status=el('p','foot'),footer=el('p','foot'),stored=el('span'),link=el('a');
 status.setAttribute('role','status');footer.append(stored,link);
-panel.append(title,intro,necessary.wrap,optional.wrap,age,actions,status,footer);ui.append(panel,launcher);root.append(style,ui);
+panel.append(title,intro,optional.wrap,age,actions,status,footer);ui.append(panel,launcher);root.append(style,ui);
 function labels(){
  const t=all[lang];ui.lang=lang;title.textContent=(ds.privacyName||site)+' · '+t.title;panel.setAttribute('aria-label',t.region);intro.textContent=t.intro;
  necessary.tag.textContent=t.active;necessary.label.textContent=t.necessary;necessary.desc.textContent=t.necessaryDesc;
@@ -154,8 +155,8 @@ window.addEventListener('storage',e=>{
  if(e.key!==key&&e.key!==null)return;
  // A refusal in another tab invalidates any grant on this same device.
  const r=read('localStorage');
- if(valid(r,'necessary',DENY_TTL)){record=r;remove('sessionStorage');labels();apply()}
- else if(e.key===null){record=null;remove('sessionStorage');labels();apply()}
+ record=valid(r,'necessary',DENY_TTL)||valid(r,'allow',ALLOW_TTL)?r:null;
+ remove('sessionStorage');labels();apply();
 });
 window.addEventListener('focus',recheck);document.addEventListener('visibilitychange',recheck);
 if(languageMode==='auto'&&typeof MutationObserver==='function')new MutationObserver(recheck).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

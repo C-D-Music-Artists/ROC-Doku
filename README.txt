@@ -1,4 +1,4 @@
-ROC-Doku 1.0.22 – Official Unified Release
+ROC-Doku 1.0.23 – Smart Privacy Consent
 Aktuelle Installations- und Update-Anleitung: 00-START-HIER.txt
 
 HISTORISCHES CHANGELOG (frühere Hinweise nicht als aktuelle Installationsanleitung verwenden)
@@ -110,3 +110,5 @@ Upload all files and folders from this ZIP to the existing GitHub Pages reposito
 1.0.21: Freiwillige Basis-Aufrufzählung ab 16, getrennt von Spielständen; keine erweiterte Besuchermessung. Siehe 00-START-HIER im Anbindungspaket.
 
 1.0.22 (29.12.2026): Wiedervereinigung der PWA-Entwicklungszweige 0.3.9 und 1.0.x. Basis 1.0.21. Spielumfang, Academy, Trophy Room, Smart Exit und Basis16-Tracker beibehalten; Vorstart-Sicherung, fehlende Schlüssel aus Updatesicherungen wiederherstellen, beide Aktivierungsprotokolle unterstützen, eindeutige Version und geprüfter Release-Cache. Geräteprüfung ausstehend.
+
+1.0.23 (01.01.2027): Datenschutzwahl lokal 180 Tage, alte Ablehnungen bleiben gültig, alte Tab-Zustimmungen werden nicht übernommen. Kompakter Dialog.

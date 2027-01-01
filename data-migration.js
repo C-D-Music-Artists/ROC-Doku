@@ -1,7 +1,7 @@
 'use strict';
 // Run before the game loads. Only ROC-Doku data is eligible; no automatic overwrite.
 (()=> {
- const VERSION='1.0.22', APP='/ROC-Doku/', PENDING='roc-doku-update-pending-v2',
+ const VERSION='1.0.23', APP='/ROC-Doku/', PENDING='roc-doku-update-pending-v2',
   OLD_PENDING='roc-doku-update-pending-v1', PRE='roc-doku-preflight-v1', BACK='roc-update-backup-v1';
  const allowed=k=>typeof k==='string'&&/^(roc-profiles|roc-active-profile|roc-doku-v01(?::[\w-]+)?|roc-doku-stats(?::[\w-]+)?|roc-display-(keyboardEnabled|showNumbers|autoHeight))$/.test(k);
  const valid=(k,v)=>{

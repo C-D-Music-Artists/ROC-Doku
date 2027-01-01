@@ -1,4 +1,4 @@
-ROC-DOKU 1.0.22 – EINHEITLICHE PWA
+ROC-DOKU 1.0.23 – EINHEITLICHE PWA
 Stand: 29.12.2026
 ==================================================
 EIN Paket für PC, Mac, iPhone, iPad und Android.
@@ -44,7 +44,7 @@ deinstallieren, um ein Update zu erzwingen.
    https://c-d-music-artists.github.io/ROC-Doku/
    Versionsdatei:
    https://c-d-music-artists.github.io/ROC-Doku/version.json
-   Dort muss {"version":"1.0.22"} stehen. Wenn die alte Version
+   Dort muss {"version":"1.0.23"} stehen. Wenn die alte Version
    erscheint, erst die Bereitstellung prüfen; nicht neu
    installieren und keine lokalen Daten löschen.
 
@@ -55,7 +55,7 @@ deinstallieren, um ein Update zu erzwingen.
    Eventuell alle ROC-Doku-Fenster und Tabs schließen und
    erneut öffnen, wenn ein älterer Worker noch aktiv ist.
    Den Aktualisierungshinweis ggf. nochmals manuell prüfen.
-   Nach dem Neustart muss v1.0.22 angezeigt werden.
+   Nach dem Neustart muss v1.0.23 angezeigt werden.
    Spielstände, Profile, Herzen, Academy, Trophy Room
    sowie den Smart Recovery-Export prüfen.
    Wenn Daten fehlen: nicht weiterspielen oder Daten löschen.
@@ -75,7 +75,7 @@ deinstallieren, um ein Update zu erzwingen.
    Mobile QR-Übertragung erfolgt weiterhin im ROC Analyser.
 
 UPDATE-SICHERHEIT
-Die Version 1.0.22 übernimmt vorhandene Speicher-Schlüssel.
+Die Version 1.0.23 übernimmt vorhandene Speicher-Schlüssel.
 Automatisch ergänzt werden nur fehlende Schlüssel aus einem
 ausstehenden Update; neuere bestehende Werte bleiben erhalten.
 Der Service Worker versteht die Aktivierung von 0.3.9 und 1.0.x.
@@ -91,7 +91,7 @@ Nach erfolgreicher Bereitstellung kann der neue Updater bei
 künftigen Releases auch die Versionskennung eines wartenden
 Workers prüfen (ROC_VERSION muss in Folgeversionen bleiben).
 
-TESTSTATUS
+TESTSTATUS DER BASISVERSION 1.0.22
 PASS: JavaScript-Syntax; HTML-Scriptreferenzen und eindeutige
 IDs; 56 Cache-URLs samt Hashes; Ablehnung alter Metadaten und
 gemischter Dateien; beide alten Aktivierungsprotokolle;
@@ -100,3 +100,5 @@ Schlüsseln, Erhalt vorhandener Werte und anderer App-Daten.
 Noch ausstehend: End-to-End-Browsertest auf realen Geräten,
 insbesondere bestehende iOS-PWA 1.0.18; Live-GitHub-Deployment
 und Prüfung der tatsächlichen Datenschutzerklärung.
+
+1.0.23: Datenschutzwahl 180 Tage lokal; alte Tab-Zustimmung erfordert einmalige neue Auswahl. Keine Änderung der Spielstandschlüssel.
